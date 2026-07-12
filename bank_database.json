@@ -1,0 +1,398 @@
+{
+  "customers": [
+    {
+      "id": "KH001",
+      "name": "Lê Văn Khang",
+      "phone": "0912345678",
+      "email": "khang.le@gmail.com",
+      "type": "VIP",
+      "savings_balance": 1500000000,
+      "savings_due_date": "2026-07-12"
+    },
+    {
+      "id": "KH002",
+      "name": "Trần Thị Bình",
+      "phone": "0987654321",
+      "email": "binh.tran@gmail.com",
+      "type": "Personal",
+      "savings_balance": 500000000,
+      "savings_due_date": "2026-07-15"
+    },
+    {
+      "id": "KH003",
+      "name": "Lê Hoàng Nam",
+      "phone": "0905556667",
+      "email": "nam.le@gmail.com",
+      "type": "VIP",
+      "savings_balance": 2800000000,
+      "savings_due_date": "2026-07-16"
+    },
+    {
+      "id": "KH004",
+      "name": "Phạm Văn Đức",
+      "phone": "0933445566",
+      "email": "duc.pham@gmail.com",
+      "type": "Personal",
+      "savings_balance": 150000000,
+      "savings_due_date": "2026-07-13"
+    },
+    {
+      "id": "KH005",
+      "name": "Nguyễn Thị Mai",
+      "phone": "0944332211",
+      "email": "mai.nguyen@gmail.com",
+      "type": "VIP",
+      "savings_balance": 3500000000,
+      "savings_due_date": "2026-07-14"
+    },
+    {
+      "id": "KH006",
+      "name": "Vũ Anh Tuấn",
+      "phone": "0977889900",
+      "email": "tuan.vu@gmail.com",
+      "type": "Personal",
+      "savings_balance": 300000000,
+      "savings_due_date": "2026-07-20"
+    },
+    {
+      "id": "KH007",
+      "name": "Đỗ Hoàng Hải",
+      "phone": "0966554433",
+      "email": "hai.do@gmail.com",
+      "type": "Business",
+      "savings_balance": 7500000000,
+      "savings_due_date": "2026-07-25"
+    },
+    {
+      "id": "KH008",
+      "name": "Trịnh Thị Thu",
+      "phone": "0911223344",
+      "email": "thu.trinh@gmail.com",
+      "type": "Personal",
+      "savings_balance": 120000000,
+      "savings_due_date": "2026-07-11"
+    },
+    {
+      "id": "KH009",
+      "name": "Nguyễn Minh Quang",
+      "phone": "0922883399",
+      "email": "quang.nguyen@gmail.com",
+      "type": "VIP",
+      "savings_balance": 4100000000,
+      "savings_due_date": "2026-07-17"
+    },
+    {
+      "id": "KH010",
+      "name": "Đặng Thị Hoa",
+      "phone": "0988776655",
+      "email": "hoa.dang@gmail.com",
+      "type": "Personal",
+      "savings_balance": 85000000,
+      "savings_due_date": "2026-07-19"
+    },
+    {
+      "id": "KH011",
+      "name": "Bùi Văn An",
+      "phone": "0901122334",
+      "email": "an.bui@gmail.com",
+      "type": "Personal",
+      "savings_balance": 60000000,
+      "savings_due_date": "2026-07-18"
+    },
+    {
+      "id": "KH012",
+      "name": "Nguyễn Hoàng Bách",
+      "phone": "0919988776",
+      "email": "bach.nguyen@gmail.com",
+      "type": "VIP",
+      "savings_balance": 1800000000,
+      "savings_due_date": "2026-07-22"
+    },
+    {
+      "id": "KH013",
+      "name": "Tống Thị Giang",
+      "phone": "0938877665",
+      "email": "giang.tong@gmail.com",
+      "type": "Personal",
+      "savings_balance": 450000000,
+      "savings_due_date": "2026-07-23"
+    },
+    {
+      "id": "KH014",
+      "name": "Phan Hoàng Sơn",
+      "phone": "0946655443",
+      "email": "son.phan@gmail.com",
+      "type": "Personal",
+      "savings_balance": 90000000,
+      "savings_due_date": "2026-07-13"
+    },
+    {
+      "id": "KH015",
+      "name": "Dương Quốc Bảo",
+      "phone": "0907766554",
+      "email": "bao.duong@gmail.com",
+      "type": "Business",
+      "savings_balance": 9200000000,
+      "savings_due_date": "2026-07-28"
+    },
+    {
+      "id": "KH016",
+      "name": "Lâm Minh Hằng",
+      "phone": "0983322114",
+      "email": "hang.lam@gmail.com",
+      "type": "Personal",
+      "savings_balance": 230000000,
+      "savings_due_date": "2026-07-15"
+    },
+    {
+      "id": "KH017",
+      "name": "Ngô Tiến Dũng",
+      "phone": "0976655442",
+      "email": "dung.ngo@gmail.com",
+      "type": "VIP",
+      "savings_balance": 3200000000,
+      "savings_due_date": "2026-07-14"
+    },
+    {
+      "id": "KH018",
+      "name": "Đinh Công Uẩn",
+      "phone": "0915544332",
+      "email": "uan.dinh@gmail.com",
+      "type": "Personal",
+      "savings_balance": 75000000,
+      "savings_due_date": "2026-07-11"
+    },
+    {
+      "id": "KH019",
+      "name": "Quách Thu Trang",
+      "phone": "0934433221",
+      "email": "trang.quach@gmail.com",
+      "type": "Personal",
+      "savings_balance": 180000000,
+      "savings_due_date": "2026-07-12"
+    },
+    {
+      "id": "KH020",
+      "name": "Hoàng Minh Triết",
+      "phone": "0965544331",
+      "email": "triet.hoang@gmail.com",
+      "type": "VIP",
+      "savings_balance": 5000000000,
+      "savings_due_date": "2026-07-26"
+    }
+  ],
+  "products": [
+    {
+      "id": "SP001",
+      "name": "Tiết kiệm Phát Lộc",
+      "category": "Savings",
+      "interest_rate": "6.2%",
+      "min_tenor": "12 tháng",
+      "description": "Lãi suất ưu đãi cộng thêm 0.3% khi tất toán và gửi lại kỳ hạn mới trực tuyến."
+    },
+    {
+      "id": "SP002",
+      "name": "Tiết kiệm tích lũy tương lai",
+      "category": "Savings",
+      "interest_rate": "5.5%",
+      "min_tenor": "6 tháng",
+      "description": "Cho phép gửi góp hàng tháng linh hoạt chỉ từ 1 triệu đồng."
+    },
+    {
+      "id": "SP003",
+      "name": "Vay Mua Nhà An Gia",
+      "category": "Loans",
+      "interest_rate": "7.5%",
+      "min_tenor": "36 tháng",
+      "description": "Lãi suất cố định 2 năm đầu, tài trợ lên tới 80% giá trị bất động sản thế chấp."
+    },
+    {
+      "id": "SP004",
+      "name": "Vay Ô Tô Siêu Tốc",
+      "category": "Loans",
+      "interest_rate": "8.2%",
+      "min_tenor": "24 tháng",
+      "description": "Giải ngân trong vòng 4 tiếng làm việc, hỗ trợ cả xe cũ lẫn xe mới."
+    },
+    {
+      "id": "SP005",
+      "name": "Bảo An Thịnh Vượng (Bảo hiểm nhân thọ)",
+      "category": "Insurance",
+      "interest_rate": "N/A",
+      "min_tenor": "N/A",
+      "description": "Bảo hiểm liên kết đầu tư bảo vệ sức khỏe toàn diện và gia tăng tài sản tích lũy."
+    },
+    {
+      "id": "SP006",
+      "name": "Bảo hiểm sức khỏe Care-Free",
+      "category": "Insurance",
+      "interest_rate": "N/A",
+      "min_tenor": "N/A",
+      "description": "Bảo lãnh viện phí tại hơn 300 bệnh viện quốc tế trên toàn lãnh thổ Việt Nam."
+    },
+    {
+      "id": "SP007",
+      "name": "Thẻ Tín Dụng Cashback Platinum",
+      "category": "Cards",
+      "interest_rate": "N/A",
+      "min_tenor": "N/A",
+      "description": "Hoàn tiền tới 10% mọi giao dịch ẩm thực, mua sắm trực tuyến và bảo hiểm."
+    },
+    {
+      "id": "SP008",
+      "name": "Thẻ Tín Dụng Travel Elite",
+      "category": "Cards",
+      "interest_rate": "N/A",
+      "min_tenor": "N/A",
+      "description": "Tích lũy dặm bay Vietnam Airlines, tặng 4 lượt phòng chờ thương gia miễn phí mỗi năm."
+    },
+    {
+      "id": "SP009",
+      "name": "Quỹ đầu tư tăng trưởng Bank A-DF",
+      "category": "Investment",
+      "interest_rate": "12.5%",
+      "min_tenor": "12 tháng",
+      "description": "Ủy thác đầu tư cổ phiếu nhóm VN30 mang lại tỷ suất lợi nhuận cao dài hạn."
+    },
+    {
+      "id": "SP010",
+      "name": "Vay Thấu Chi Tiêu Dùng",
+      "category": "Loans",
+      "interest_rate": "10.5%",
+      "min_tenor": "1 tháng",
+      "description": "Cấp hạn mức chi tiêu vượt số dư tài khoản linh hoạt không cần tài sản đảm bảo."
+    },
+    {
+      "id": "SP011",
+      "name": "Tiết kiệm trực tuyến Siêu Lãi Suất",
+      "category": "Savings",
+      "interest_rate": "6.5%",
+      "min_tenor": "18 tháng",
+      "description": "Nhận lãi cuối kỳ qua app Mobile Banking tiện lợi."
+    },
+    {
+      "id": "SP012",
+      "name": "Vay Sản Xuất Kinh Doanh",
+      "category": "Loans",
+      "interest_rate": "6.8%",
+      "min_tenor": "12 tháng",
+      "description": "Hỗ trợ doanh nghiệp nhỏ và hộ kinh doanh cá thể bổ sung vốn lưu động."
+    },
+    {
+      "id": "SP013",
+      "name": "Thẻ Tín Dụng Signature VIP",
+      "category": "Cards",
+      "interest_rate": "N/A",
+      "min_tenor": "N/A",
+      "description": "Đặc quyền bảo hiểm du lịch toàn cầu trị giá 11 tỷ, miễn phí thường niên trọn đời."
+    },
+    {
+      "id": "SP014",
+      "name": "Bảo hiểm cháy nổ nhà tư nhân",
+      "category": "Insurance",
+      "interest_rate": "N/A",
+      "min_tenor": "N/A",
+      "description": "Bảo vệ ngôi nhà và tài sản bên trong trước mọi rủi ro hỏa hoạn ngoài ý muốn."
+    },
+    {
+      "id": "SP015",
+      "name": "Trái phiếu doanh nghiệp nhóm A+",
+      "category": "Investment",
+      "interest_rate": "8.5%",
+      "min_tenor": "12 tháng",
+      "description": "Đầu tư an toàn với tổ chức phát hành uy tín hàng đầu thị trường."
+    }
+  ],
+  "templates": [
+    {
+      "id": "TMP001",
+      "type": "Email",
+      "scenario": "Nhắc đáo hạn và đề xuất quay vòng gửi lại",
+      "template_content": "Kính gửi Anh/Chị [Tên Khách Hàng],\n\nChúng tôi xin thông báo sổ tiết kiệm mã [Mã Sổ] trị giá [Số Dư] của Anh/Chị sẽ đến hạn tất toán vào ngày [Ngày Đáo Hạn].\n\nĐể gia tăng giá trị tài sản hiệu quả nhất, Bank A trân trọng đề xuất phương án tái tục tự động trực tuyến để hưởng ưu đãi cộng thêm 0.3% lãi suất (Tổng lãi suất ưu đãi lên tới 6.5%/năm).\n\nChúc Anh/Chị sức khỏe và thịnh vượng!\nRM [Tên RM] - Bank A."
+    },
+    {
+      "id": "TMP002",
+      "type": "CallScript",
+      "scenario": "Gọi nhắc đáo hạn tiết kiệm",
+      "template_content": "Dạ em chào anh/chị [Tên Khách Hàng], em là [Tên RM] từ Ngân hàng Bank A ạ. Em xin phép gọi điện nhắc anh/chị về khoản tiết kiệm [Số Dư] sắp đến hạn vào ngày [Ngày Đáo Hạn]. Hiện bên em đang áp dụng chương trình ưu đãi cộng thêm lãi suất đặc quyền cho khách hàng VIP gửi lại trực tuyến đó ạ. Em có thể hỗ trợ anh/chị thực hiện thủ tục quay vòng ngay bây giờ được không ạ?"
+    },
+    {
+      "id": "TMP003",
+      "type": "Email",
+      "scenario": "Bán chéo thẻ tín dụng hoàn tiền Cashback",
+      "template_content": "Kính gửi Anh/Chị [Tên Khách Hàng],\n\nLà một khách hàng VIP của Bank A, chúng tôi trân trọng kính mời Anh/Chị trải nghiệm dòng thẻ đặc quyền Cashback Platinum với hạn mức được cấp sẵn lên tới 100 triệu đồng.\n\nThẻ sở hữu ưu đãi hoàn tiền 10% cho mọi chi tiêu bảo hiểm, ăn uống và mua sắm trực tuyến. Đăng ký phát hành ngay trên app để được miễn phí thường niên năm đầu.\n\nTrân trọng,\nRM [Tên RM] - Bank A."
+    },
+    {
+      "id": "TMP004",
+      "type": "CallScript",
+      "scenario": "Gọi bán chéo bảo hiểm liên kết đầu tư",
+      "template_content": "Dạ em chào anh/chị [Tên Khách Hàng]. Hiện tại khoản tiết kiệm của mình chuẩn bị tất toán, em xin phép giới thiệu giải pháp Bảo An Thịnh Vượng bên em ạ. Đây là sản phẩm kết hợp giữa bảo vệ sức khỏe toàn diện và đầu tư tích lũy an toàn, giúp tối ưu hiệu suất sinh lời cao hơn gửi tiết kiệm thông thường trong dài hạn. Anh/chị có thể dành cho em 2 phút để nghe chi tiết không ạ?"
+    },
+    {
+      "id": "TMP005",
+      "type": "Email",
+      "scenario": "Tri ân khách hàng VIP nhân dịp sinh nhật",
+      "template_content": "Kính gửi Anh/Chị [Tên Khách Hàng],\n\nNhân dịp sinh nhật, Bank A xin gửi tới Anh/Chị lời chúc mừng chân thành nhất. Chúc Anh/Chị tuổi mới tràn đầy sức khỏe, hạnh phúc và thành công.\n\nNhư món quà tri ân đặc quyền, chúng tôi xin gửi tặng mã quà tặng phòng chờ thương gia VIP tại sân bay Nội Bài/Tân Sơn Nhất có giá trị sử dụng trong 3 tháng tới.\n\nTrân trọng,\nRM [Tên RM] - Bank A."
+    },
+    {
+      "id": "TMP006",
+      "type": "CallScript",
+      "scenario": "Gọi chào đón khách hàng VIP mới",
+      "template_content": "Em chào anh [Tên Khách Hàng], em là [Tên RM] là quản lý tài khoản VIP riêng của anh tại Bank A ạ. Em gọi điện để xin phép tự giới thiệu và gửi lời chào mừng anh đã tham gia phân khúc VIP bên em. Mọi yêu cầu hỗ trợ giao dịch, đặt lịch ưu tiên tại quầy hoặc tư vấn tài chính, anh cứ liên hệ trực tiếp số hotline này của em nhé."
+    },
+    {
+      "id": "TMP007",
+      "type": "Email",
+      "scenario": "Thông báo ưu đãi lãi suất vay mua nhà an cư",
+      "template_content": "Kính gửi Anh/Chị [Tên Khách Hàng],\n\nBank A chính thức triển khai gói tín dụng An Cư Lạc Nghiệp với lãi suất siêu ưu đãi chỉ từ 7.5%/năm cố định trong 2 năm đầu.\n\nHạn mức cho vay lên tới 80% giá trị bất động sản thế chấp và thời hạn vay linh hoạt đến 25 năm. Để nhận bảng tính lịch trả nợ chi tiết, vui lòng phản hồi email này.\n\nTrân trọng,\nRM [Tên RM]."
+    },
+    {
+      "id": "TMP008",
+      "type": "CallScript",
+      "scenario": "Gọi giới thiệu thẻ tín dụng Travel Elite",
+      "template_content": "Chào chị [Tên Khách Hàng], em thấy chị hay có giao dịch chi tiêu vé máy bay và du lịch. Bên em đang có thẻ tín dụng Travel Elite tích lũy dặm bay cực kỳ hời và miễn phí vào phòng chờ thương gia sân bay. Hiện tại hồ sơ của chị đã được phê duyệt hạn mức trước 150 triệu, em có thể hỗ trợ phát hành thẻ cứng chuyển phát nhanh về nhà cho chị luôn được không ạ?"
+    },
+    {
+      "id": "TMP009",
+      "type": "Email",
+      "scenario": "Mời tham gia sự kiện đầu tư Wealth Management",
+      "template_content": "Kính gửi Anh/Chị [Tên Khách Hàng],\n\nBank A trân trọng kính mời Anh/Chị tham dự hội thảo chuyên sâu về 'Xu hướng quản lý tài sản cá nhân & Phân bổ danh mục đầu tư năm 2026' được tổ chức tại khách sạn Sheraton vào ngày 25/07 tới.\n\nSự kiện quy tụ các chuyên gia kinh tế hàng đầu để thảo luận và đưa ra giải pháp bảo toàn tài sản hiệu quả nhất cho các gia đình VIP.\n\nTrân trọng,\nRM [Tên RM]."
+    },
+    {
+      "id": "TMP010",
+      "type": "CallScript",
+      "scenario": "Gọi khảo sát ý kiến đánh giá dịch vụ",
+      "template_content": "Dạ em chào anh/chị [Tên Khách Hàng], em gọi từ bộ phận khảo sát chất lượng dịch vụ của Bank A ạ. Vừa qua anh/chị có thực hiện tất toán sổ tiết kiệm tại quầy giao dịch, anh/chị có thể cho em xin đánh giá về thái độ phục vụ của nhân viên từ 1 đến 5 sao được không ạ? Ý kiến của anh/chị rất quý báu để bên em cải thiện dịch vụ tốt hơn."
+    },
+    {
+      "id": "TMP011",
+      "type": "Email",
+      "scenario": "Nhắc nhở nợ vay sắp đến kỳ hạn thanh toán",
+      "template_content": "Kính gửi Anh/Chị [Tên Khách Hàng],\n\nChúng tôi xin nhắc nhở lịch thanh toán kỳ tiếp theo cho khoản vay mã [Mã Khoản Vay] của Anh/Chị sẽ đến hạn vào ngày [Ngày Đến Hạn].\n\nSố tiền cần thanh toán kỳ này là [Số Tiền]. Anh/Chị vui lòng chuẩn bị số dư tài khoản thanh toán trước 17h00 ngày đến hạn để hệ thống trích nợ tự động thành công.\n\nTrân trọng,\nBank A."
+    },
+    {
+      "id": "TMP012",
+      "type": "CallScript",
+      "scenario": "Gọi giới thiệu trái phiếu doanh nghiệp lãi suất cao",
+      "template_content": "Chào anh [Tên Khách Hàng], hiện tại lãi suất tiết kiệm thông thường đang ở mức 6.2%. Bên em đang phân phối lô trái phiếu doanh nghiệp đầu ngành đạt định mức tín nhiệm A+ với lãi suất lên tới 8.5%/năm. Tài sản đảm bảo bằng bất động sản rất an toàn. Em có thể gửi tài liệu chi tiết qua Zalo để anh tham khảo nhé?"
+    },
+    {
+      "id": "TMP013",
+      "type": "Email",
+      "scenario": "Thông báo nâng hạng thành viên Diamond VIP",
+      "template_content": "Kính gửi Anh/Chị [Tên Khách Hàng],\n\nChúc mừng Anh/Chị đã chính thức được nâng hạng lên phân khúc khách hàng Diamond VIP của Bank A từ ngày hôm nay.\n\nAnh/Chị sẽ được hưởng các đặc quyền: Miễn phí mọi loại giao dịch chuyển khoản, ưu tiên phục vụ tại quầy VIP Lounge, và được cấp hotline riêng của RM hỗ trợ 24/7.\n\nTrân trọng,\nGiám đốc chi nhánh Bank A."
+    },
+    {
+      "id": "TMP014",
+      "type": "CallScript",
+      "scenario": "Gọi giới thiệu vay thấu chi tiêu dùng trên App",
+      "template_content": "Em chào chị [Tên Khách Hàng], em là [Tên RM] đây ạ. Bên em vừa ra mắt tính năng duyệt hạn mức vay thấu chi online trực tiếp trên App cực kỳ nhanh mà không cần hồ sơ giấy tờ. Chỉ cần thao tác 3 bước trên điện thoại là chị có ngay hạn mức 50 triệu dự phòng chi tiêu. Để em hướng dẫn chị mở tính năng này trên App nhé?"
+    },
+    {
+      "id": "TMP015",
+      "type": "Email",
+      "scenario": "Thông báo thay đổi biểu phí dịch vụ SMS Banking",
+      "template_content": "Kính gửi Quý Khách hàng,\n\nBank A xin thông báo về việc điều chỉnh biểu phí dịch vụ SMS Banking thông báo biến động số dư từ ngày 01/08/2026.\n\nChúng tôi trân trọng khuyến nghị Quý khách chuyển sang nhận thông báo biến động số dư hoàn toàn miễn phí trên tính năng OTT App để tiết kiệm chi phí vận hành.\n\nTrân trọng,\nBank A."
+    }
+  ]
+}
