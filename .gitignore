@@ -1,0 +1,20 @@
+# Ignore API keys and local configs
+.env
+agent_backend/audit.log
+
+# Ignore Python cached files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Ignore IDE configs
+.vscode/
+.idea/
+.gemini/
+
+# Ignore OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini

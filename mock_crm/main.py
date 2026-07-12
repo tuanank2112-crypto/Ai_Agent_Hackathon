@@ -1,0 +1,231 @@
+# mock_crm/main.py
+from fastapi import FastAPI, HTTPException, status, UploadFile, File
+from pydantic import BaseModel
+from typing import List, Optional
+import datetime
+import json
+import os
+
+from fastapi.middleware.cors import CORSMiddleware
+from mock_crm.data import CUSTOMERS, OPPORTUNITIES, INTERACTIONS, CAMPAIGNS
+
+app = FastAPI(title="Bank A CRM Sandbox API", version="1.0.0")
+
+# Enable CORS for frontend client-side API requests
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Request/Response Schemas
+class InteractionCreate(BaseModel):
+    customer_id: str
+    type: str  # Call, Email, Meeting
+    notes: str
+    result: str
+    rm_name: str
+
+class OpportunityUpdate(BaseModel):
+    stage: str
+
+class EmailDraftCreate(BaseModel):
+    customer_id: str
+    subject: str
+    body: str
+    rm_name: str
+
+class CallScriptCreate(BaseModel):
+    customer_id: str
+    script_content: str
+    rm_name: str
+
+# Live customer loader
+CUSTOMERS_JSON_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "customers.json"))
+
+def get_live_customers():
+    if os.path.exists(CUSTOMERS_JSON_PATH):
+        try:
+            with open(CUSTOMERS_JSON_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return CUSTOMERS
+
+# Routes
+@app.get("/api/customers")
+def get_customers(due_within_days: Optional[int] = None):
+    """
+    Get all customers or filter by savings due date.
+    Example: GET /api/customers?due_within_days=7
+    """
+    live_customers = get_live_customers()
+    if due_within_days is None:
+        return live_customers
+        
+    filtered = []
+    # Set mock current date to 2026-07-10 (matching metadata date)
+    today = datetime.date(2026, 7, 10)
+    
+    for c in live_customers:
+        if c.get("savings_due_date"):
+            try:
+                due_date = datetime.datetime.strptime(c["savings_due_date"], "%Y-%m-%d").date()
+                delta = (due_date - today).days
+                if 0 <= delta <= due_within_days:
+                    filtered.append(c)
+            except Exception:
+                pass
+    return filtered
+
+@app.get("/api/customers/{customer_id}")
+def get_customer_detail(customer_id: str):
+    live_customers = get_live_customers()
+    for c in live_customers:
+        if c["id"] == customer_id:
+            return c
+    raise HTTPException(status_code=404, detail="Customer not found")
+
+@app.get("/api/customers/{customer_id}/opportunities")
+def get_customer_opportunities(customer_id: str):
+    opps = [opp for opp in OPPORTUNITIES if opp["customer_id"] == customer_id]
+    return opps
+
+@app.get("/api/customers/{customer_id}/interactions")
+def get_customer_interactions(customer_id: str):
+    ints = [i for i in INTERACTIONS if i["customer_id"] == customer_id]
+    return ints
+
+@app.post("/api/interactions", status_code=status.HTTP_201_CREATED)
+def create_interaction(interaction: InteractionCreate):
+    new_int = {
+        "id": f"INT{len(INTERACTIONS) + 1:03d}",
+        "customer_id": interaction.customer_id,
+        "type": interaction.type,
+        "notes": interaction.notes,
+        "result": interaction.result,
+        "date": datetime.date.today().strftime("%Y-%m-%d"),
+        "rm_name": interaction.rm_name
+    }
+    INTERACTIONS.append(new_int)
+    return new_int
+
+@app.patch("/api/opportunities/{opp_id}")
+def update_opportunity(opp_id: str, payload: OpportunityUpdate):
+    for opp in OPPORTUNITIES:
+        if opp["id"] == opp_id:
+            opp["stage"] = payload.stage
+            return opp
+    raise HTTPException(status_code=404, detail="Opportunity not found")
+
+@app.get("/api/campaigns")
+def get_campaigns(active_only: bool = True):
+    if active_only:
+        return [c for c in CAMPAIGNS if c["active"]]
+    return CAMPAIGNS
+
+@app.post("/api/draft-email", status_code=status.HTTP_201_CREATED)
+def create_draft_email(payload: EmailDraftCreate):
+    """
+    Simulates saving a generated email draft back into the CRM.
+    """
+    # Create an interaction entry of type 'Email' to simulate CRM update
+    new_int = {
+        "id": f"INT{len(INTERACTIONS) + 1:03d}",
+        "customer_id": payload.customer_id,
+        "type": "Email",
+        "notes": f"Bản nháp Email: {payload.subject}\nNội dung: {payload.body[:100]}...",
+        "result": "Draft Created",
+        "date": datetime.date.today().strftime("%Y-%m-%d"),
+        "rm_name": payload.rm_name
+    }
+    INTERACTIONS.append(new_int)
+    return {
+        "status": "success",
+        "message": "Đã lưu bản nháp email vào CRM thành công!",
+        "interaction_id": new_int["id"]
+    }
+
+@app.post("/api/call-script", status_code=status.HTTP_201_CREATED)
+def create_call_script(payload: CallScriptCreate):
+    """
+    Simulates saving a generated call script back into the CRM.
+    """
+    # Create an interaction entry of type 'Call' to simulate CRM update
+    new_int = {
+        "id": f"INT{len(INTERACTIONS) + 1:03d}",
+        "customer_id": payload.customer_id,
+        "type": "Call",
+        "notes": f"Kịch bản cuộc gọi: {payload.script_content[:100]}...",
+        "result": "Script Generated",
+        "date": datetime.date.today().strftime("%Y-%m-%d"),
+        "rm_name": payload.rm_name
+    }
+    INTERACTIONS.append(new_int)
+    return {
+        "status": "success",
+        "message": "Đã lưu kịch bản cuộc gọi vào CRM thành công!",
+        "interaction_id": new_int["id"]
+    }
+
+PRODUCTS_KB_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "products_kb.json"))
+TEMPLATES_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "templates.json"))
+
+@app.get("/api/products")
+def get_products(category: Optional[str] = None):
+    if not os.path.exists(PRODUCTS_KB_PATH):
+        return []
+    with open(PRODUCTS_KB_PATH, "r", encoding="utf-8") as f:
+        products = json.load(f)
+    if category:
+        return [p for p in products if p.get("category", "").lower() == category.lower()]
+    return products
+
+@app.get("/api/templates")
+def get_templates(type: Optional[str] = None):
+    if not os.path.exists(TEMPLATES_PATH):
+        return []
+    with open(TEMPLATES_PATH, "r", encoding="utf-8") as f:
+        templates = json.load(f)
+    if type:
+        return [t for t in templates if t.get("type", "").lower() == type.lower()]
+    return templates
+
+@app.post("/api/upload-products")
+async def upload_products(file: UploadFile = File(...)):
+    try:
+        contents = await file.read()
+        parsed = json.loads(contents.decode("utf-8"))
+        with open(PRODUCTS_KB_PATH, "w", encoding="utf-8") as f:
+            json.dump(parsed, f, ensure_ascii=False, indent=2)
+        return {"status": "success", "message": "Đã cập nhật danh mục sản phẩm (Knowledge Base) thành công!"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Lỗi nạp file JSON sản phẩm: {str(e)}")
+
+@app.post("/api/upload-templates")
+async def upload_templates(file: UploadFile = File(...)):
+    try:
+        contents = await file.read()
+        parsed = json.loads(contents.decode("utf-8"))
+        with open(TEMPLATES_PATH, "w", encoding="utf-8") as f:
+            json.dump(parsed, f, ensure_ascii=False, indent=2)
+        return {"status": "success", "message": "Đã cập nhật mẫu email/script thành công!"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Lỗi nạp file JSON template: {str(e)}")
+
+@app.post("/api/upload-customers")
+async def upload_customers(file: UploadFile = File(...)):
+    try:
+        contents = await file.read()
+        parsed = json.loads(contents.decode("utf-8"))
+        with open(CUSTOMERS_JSON_PATH, "w", encoding="utf-8") as f:
+            json.dump(parsed, f, ensure_ascii=False, indent=2)
+        return {"status": "success", "message": "Đã cập nhật danh sách khách hàng (customers.json) thành công!"}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Lỗi nạp file JSON khách hàng: {str(e)}")
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="127.0.0.1", port=8001)

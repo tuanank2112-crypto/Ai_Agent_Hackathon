@@ -1,0 +1,32 @@
+[
+  {
+    "id": "BN001",
+    "name": "Nguyễn Văn Hùng",
+    "phone": "093***111",
+    "email": "hung.nv***@gmail.com",
+    "type": "VIP",
+    "savings_balance": 0,
+    "savings_due_date": "None",
+    "current_loan_amount": 0,
+    "current_loan_type": "None",
+    "join_date": "2021-10-15",
+    "medical_history": "Tiền sử cao huyết áp nhẹ, cholesterol cao, hay bị mất ngủ.",
+    "active_need": "Tầm soát tim mạch định kỳ chuyên sâu.",
+    "last_appointment": "2026-01-10"
+  },
+  {
+    "id": "BN002",
+    "name": "Trịnh Thị Mai",
+    "phone": "091***444",
+    "email": "mai.trinh***@gmail.com",
+    "type": "Standard",
+    "savings_balance": 0,
+    "savings_due_date": "None",
+    "current_loan_amount": 0,
+    "current_loan_type": "None",
+    "join_date": "2023-04-20",
+    "medical_history": "Đau dạ dày mãn tính do trào ngược, sụt cân nhẹ.",
+    "active_need": "Nội soi dạ dày và đại tràng tầm soát sớm polyp.",
+    "last_appointment": "2026-02-15"
+  }
+]

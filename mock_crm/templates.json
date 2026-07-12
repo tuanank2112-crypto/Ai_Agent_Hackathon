@@ -1,0 +1,16 @@
+[
+  {
+    "id": "TEMP_APPOINTMENT_REMINDER",
+    "name": "Nhắc lịch tái khám định kỳ",
+    "type": "Email",
+    "subject": "[Phòng Khám Đa Khoa Tâm An] Nhắc nhở lịch hẹn khám sức khỏe định kỳ - Bệnh nhân {customer_name}",
+    "body": "Kính gửi quý bệnh nhân {customer_name},\n\nPhòng khám Đa Khoa Tâm An xin gửi lời chúc sức khỏe và bình an đến quý khách.\n\nTheo hồ sơ bệnh án tại hệ thống, lịch hẹn khám kiểm tra sức khỏe của quý khách sẽ diễn ra vào tuần này. Chúng tôi khuyên quý khách nên tầm soát để theo dõi chỉ số huyết áp và mỡ máu.\n\nHiện phòng khám đang có chương trình tri ân giảm 10% cho bệnh nhân đặt lịch tái khám trước qua điện thoại.\n\nTrân trọng,\nPhòng khám Đa Khoa Tâm An"
+  },
+  {
+    "id": "TEMP_CONSULTING_SCRIPT",
+    "name": "Kịch bản tư vấn nội soi tiêu hóa",
+    "type": "CallScript",
+    "subject": "Tư vấn gói nội soi cho {customer_name}",
+    "body": "- Bác sĩ/Tư vấn viên: Dạ em chào anh/chị {customer_name}, em gọi từ Phòng khám Tâm An để hỏi thăm tình hình tiêu hóa của mình sau đợt điều trị trước ạ.\n- Bác sĩ/Tư vấn viên: Em thấy mình có tiền sử đau dạ dày trào ngược. Hiện bên em đang áp dụng công nghệ nội soi gây mê không đau, an toàn tuyệt đối. Anh/chị có muốn đặt lịch để Bác sĩ Trưởng khoa trực tiếp kiểm tra và tư vấn kỹ hơn không ạ?"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "MED_PROD_001",
+    "name": "Gói Khám Sức Khỏe Tổng Quát Gold Care",
+    "category": "General Screening",
+    "price": "3,500,000 VND",
+    "target": "Người trưởng thành, tầm soát sức khỏe hàng năm",
+    "benefits": "Khám lâm sàng, xét nghiệm công thức máu 24 chỉ số, siêu âm ổ bụng tổng quát, chụp X-quang phổi và đo điện tim đồ."
+  },
+  {
+    "id": "MED_PROD_002",
+    "name": "Gói Tầm Soát Tim Mạch Chuyên Sâu Cardio-Safe",
+    "category": "Specialized Diagnostics",
+    "price": "5,800,000 VND",
+    "target": "Người cao tuổi hoặc có tiền sử cao huyết áp, đau ngực",
+    "benefits": "Siêu âm tim màu doppler, đo điện tâm đồ gắng sức, xét nghiệm mỡ máu toàn phần, tư vấn cùng Bác sĩ chuyên khoa Tim mạch cấp I."
+  },
+  {
+    "id": "MED_PROD_003",
+    "name": "Liệu Trình Nội Soi Tiêu Hóa Không Đau (Dạ Dày & Đại Tràng)",
+    "category": "Endoscopy",
+    "price": "4,200,000 VND",
+    "target": "Bệnh nhân có triệu chứng dạ dày, trào ngược, chướng bụng",
+    "benefits": "Nội soi gây mê không đau, sinh thiết tầm soát ung thư sớm (nếu phát hiện polyp), miễn phí suất ăn nhẹ sau soi."
+  }
+]
