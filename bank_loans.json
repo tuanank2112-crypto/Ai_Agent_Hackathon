@@ -1,0 +1,222 @@
+[
+  {
+    "loan_id": "VAY001",
+    "customer_id": "KH001",
+    "customer_name": "Lê Văn Khang",
+    "loan_amount": 500000000,
+    "interest_rate": "7.5%",
+    "loan_type": "Vay Mua Nhà An Gia",
+    "status": "Active",
+    "due_date": "2028-12-15",
+    "monthly_payment": 12500000
+  },
+  {
+    "loan_id": "VAY002",
+    "customer_id": "KH002",
+    "customer_name": "Trần Thị Bình",
+    "loan_amount": 120000000,
+    "interest_rate": "8.2%",
+    "loan_type": "Vay Ô Tô Siêu Tốc",
+    "status": "Active",
+    "due_date": "2027-06-30",
+    "monthly_payment": 4500000
+  },
+  {
+    "loan_id": "VAY003",
+    "customer_id": "KH003",
+    "customer_name": "Lê Hoàng Nam",
+    "loan_amount": 1000000000,
+    "interest_rate": "6.8%",
+    "loan_type": "Vay Sản Xuất Kinh Doanh",
+    "status": "Active",
+    "due_date": "2029-01-20",
+    "monthly_payment": 22000000
+  },
+  {
+    "loan_id": "VAY004",
+    "customer_id": "KH004",
+    "customer_name": "Phạm Văn Đức",
+    "loan_amount": 50000000,
+    "interest_rate": "10.5%",
+    "loan_type": "Vay Thấu Chi Tiêu Dùng",
+    "status": "Active",
+    "due_date": "2026-12-31",
+    "monthly_payment": 5000000
+  },
+  {
+    "loan_id": "VAY005",
+    "customer_id": "KH005",
+    "customer_name": "Nguyễn Thị Mai",
+    "loan_amount": 2000000000,
+    "interest_rate": "7.5%",
+    "loan_type": "Vay Mua Nhà An Gia",
+    "status": "Active",
+    "due_date": "2031-03-10",
+    "monthly_payment": 28000000
+  },
+  {
+    "loan_id": "VAY006",
+    "customer_id": "KH007",
+    "customer_name": "Đỗ Hoàng Hải",
+    "loan_amount": 5000000000,
+    "interest_rate": "6.5%",
+    "loan_type": "Vay Doanh Nghiệp Phát Lộc",
+    "status": "Active",
+    "due_date": "2028-09-15",
+    "monthly_payment": 115000000
+  },
+  {
+    "loan_id": "VAY007",
+    "customer_id": "KH009",
+    "customer_name": "Nguyễn Minh Quang",
+    "loan_amount": 350000000,
+    "interest_rate": "8.0%",
+    "loan_type": "Vay Ô Tô Siêu Tốc",
+    "status": "Active",
+    "due_date": "2028-04-18",
+    "monthly_payment": 9200000
+  },
+  {
+    "loan_id": "VAY008",
+    "customer_id": "KH012",
+    "customer_name": "Nguyễn Hoàng Bách",
+    "loan_amount": 800000000,
+    "interest_rate": "7.5%",
+    "loan_type": "Vay Mua Nhà An Gia",
+    "status": "Active",
+    "due_date": "2029-10-05",
+    "monthly_payment": 18000000
+  },
+  {
+    "loan_id": "VAY009",
+    "customer_id": "KH015",
+    "customer_name": "Dương Quốc Bảo",
+    "loan_amount": 6000000000,
+    "interest_rate": "6.5%",
+    "loan_type": "Vay Doanh Nghiệp Phát Lộc",
+    "status": "Active",
+    "due_date": "2027-11-20",
+    "monthly_payment": 150000000
+  },
+  {
+    "loan_id": "VAY010",
+    "customer_id": "KH017",
+    "customer_name": "Ngô Tiến Dũng",
+    "loan_amount": 400000000,
+    "interest_rate": "8.2%",
+    "loan_type": "Vay Ô Tô Siêu Tốc",
+    "status": "Active",
+    "due_date": "2028-07-14",
+    "monthly_payment": 11000000
+  },
+  {
+    "loan_id": "VAY011",
+    "customer_id": "KH020",
+    "customer_name": "Hoàng Minh Triết",
+    "loan_amount": 1500000000,
+    "interest_rate": "7.5%",
+    "loan_type": "Vay Mua Nhà An Gia",
+    "status": "Active",
+    "due_date": "2030-05-22",
+    "monthly_payment": 35000000
+  },
+  {
+    "loan_id": "VAY012",
+    "customer_id": "KH022",
+    "customer_name": "Trần Thanh Thảo",
+    "loan_amount": 150000000,
+    "interest_rate": "10.5%",
+    "loan_type": "Vay Thấu Chi Tiêu Dùng",
+    "status": "Active",
+    "due_date": "2026-12-31",
+    "monthly_payment": 13000000
+  },
+  {
+    "loan_id": "VAY013",
+    "customer_id": "KH025",
+    "customer_name": "Đặng Quốc Khánh",
+    "loan_amount": 2500000000,
+    "interest_rate": "7.5%",
+    "loan_type": "Vay Mua Nhà An Gia",
+    "status": "Active",
+    "due_date": "2031-11-15",
+    "monthly_payment": 52000000
+  },
+  {
+    "loan_id": "VAY014",
+    "customer_id": "KH027",
+    "customer_name": "Vũ Huy Hoàng",
+    "loan_amount": 3000000000,
+    "interest_rate": "6.8%",
+    "loan_type": "Vay Sản Xuất Kinh Doanh",
+    "status": "Active",
+    "due_date": "2028-08-30",
+    "monthly_payment": 78000000
+  },
+  {
+    "loan_id": "VAY015",
+    "customer_id": "KH029",
+    "customer_name": "Nguyễn Duy Mạnh",
+    "loan_amount": 450000000,
+    "interest_rate": "8.0%",
+    "loan_type": "Vay Ô Tô Siêu Tốc",
+    "status": "Active",
+    "due_date": "2029-04-12",
+    "monthly_payment": 11800000
+  },
+  {
+    "loan_id": "VAY016",
+    "customer_id": "KH032",
+    "customer_name": "Nguyễn Hoàng Nam",
+    "loan_amount": 900000000,
+    "interest_rate": "7.5%",
+    "loan_type": "Vay Mua Nhà An Gia",
+    "status": "Active",
+    "due_date": "2029-08-10",
+    "monthly_payment": 20000000
+  },
+  {
+    "loan_id": "VAY017",
+    "customer_id": "KH035",
+    "customer_name": "Lý Quang Diệu",
+    "loan_amount": 4000000000,
+    "interest_rate": "6.5%",
+    "loan_type": "Vay Doanh Nghiệp Phát Lộc",
+    "status": "Active",
+    "due_date": "2028-05-25",
+    "monthly_payment": 92000000
+  },
+  {
+    "loan_id": "VAY018",
+    "customer_id": "KH037",
+    "customer_name": "Bùi Thế Vũ",
+    "loan_amount": 600000000,
+    "interest_rate": "8.2%",
+    "loan_type": "Vay Ô Tô Siêu Tốc",
+    "status": "Active",
+    "due_date": "2028-11-29",
+    "monthly_payment": 16000000
+  },
+  {
+    "loan_id": "VAY019",
+    "customer_id": "KH040",
+    "customer_name": "Phạm Thành Lương",
+    "loan_amount": 1800000000,
+    "interest_rate": "7.5%",
+    "loan_type": "Vay Mua Nhà An Gia",
+    "status": "Active",
+    "due_date": "2030-07-15",
+    "monthly_payment": 41000000
+  },
+  {
+    "loan_id": "VAY020",
+    "customer_id": "KH047",
+    "customer_name": "Nguyễn Công Phượng",
+    "loan_amount": 500000000,
+    "interest_rate": "8.2%",
+    "loan_type": "Vay Ô Tô Siêu Tốc",
+    "status": "Active",
+    "due_date": "2028-10-25",
+    "monthly_payment": 13500000
+  }
+]
