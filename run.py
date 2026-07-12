@@ -28,10 +28,11 @@ def run_services():
     # 2. Give the CRM server 2 seconds to bind and start
     time.sleep(2)
     
-    # 3. Start Agent Backend Service (Port 8000)
-    print("[+] Starting Agent Backend & Web host on http://127.0.0.1:8000...")
+    # 3. Start Agent Backend Service (Exposed port for Cloud/Local compatibility)
+    port = os.environ.get("PORT", "8000")
+    print(f"[+] Starting Agent Backend & Web host on http://0.0.0.0:{port}...")
     agent_process = subprocess.Popen(
-        [py_executable, "-m", "uvicorn", "agent_backend.main:app", "--host", "127.0.0.1", "--port", "8000"]
+        [py_executable, "-m", "uvicorn", "agent_backend.main:app", "--host", "0.0.0.0", "--port", port]
     )
     
     print("\n" + "=" * 60)
