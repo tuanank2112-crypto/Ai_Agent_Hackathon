@@ -352,12 +352,16 @@ async def upload_database(append: bool = False, file: UploadFile = File(...)):
 
 @app.delete("/api/database")
 def delete_database():
-    if os.path.exists(UNIFIED_DB_PATH):
-        try:
-            os.remove(UNIFIED_DB_PATH)
-            return {"status": "success", "message": "Đã xóa toàn bộ CSDL tùy biến. Hệ thống quay về dữ liệu mặc định!"}
-        except Exception as e:
-            raise HTTPException(status_code=500, detail=f"Không thể xóa tệp tin CSDL: {str(e)}")
+    deleted_any = False
+    for path in [UNIFIED_DB_PATH, CUSTOMERS_JSON_PATH, PRODUCTS_KB_PATH, TEMPLATES_PATH]:
+        if os.path.exists(path):
+            try:
+                os.remove(path)
+                deleted_any = True
+            except Exception:
+                pass
+    if deleted_any:
+        return {"status": "success", "message": "Đã xóa toàn bộ CSDL tùy biến. Hệ thống quay về dữ liệu mặc định của Bank A!"}
     return {"status": "success", "message": "Dữ liệu tùy biến trống. Đang sử dụng dữ liệu mặc định."}
 
 if __name__ == "__main__":
