@@ -1,7 +1,8 @@
 // frontend/app.js
 
-const CRM_API_URL = "http://127.0.0.1:8001/api";
-const AGENT_API_URL = "http://127.0.0.1:8000/api";
+const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+const AGENT_API_URL = isLocal ? "http://127.0.0.1:8000/api" : `${window.location.origin}/api`;
+const CRM_API_URL = isLocal ? "http://127.0.0.1:8001/api" : `${window.location.origin}/api/crm`;
 
 // DOM Elements
 const savingsAlertsList = document.getElementById("savings-alerts-list");

@@ -1,5 +1,5 @@
 # agent_backend/main.py
-from fastapi import FastAPI, HTTPException, status, UploadFile, File
+from fastapi import FastAPI, HTTPException, status, UploadFile, File, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
@@ -280,6 +280,26 @@ async def upload_customers_proxy(file: UploadFile = File(...)):
             return response.json()
         except Exception as e:
             raise HTTPException(status_code=500, detail=f"Lỗi proxy upload khách hàng: {str(e)}")
+
+@app.get("/api/crm/{path:path}")
+async def crm_proxy_get(path: str, request: Request):
+    async with httpx.AsyncClient() as client:
+        try:
+            params = dict(request.query_params)
+            response = await client.get(f"http://127.0.0.1:8001/api/{path}", params=params)
+            return response.json()
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=f"Lỗi CRM GET proxy: {str(e)}")
+
+@app.post("/api/crm/{path:path}")
+async def crm_proxy_post(path: str, request: Request):
+    async with httpx.AsyncClient() as client:
+        try:
+            body = await request.json()
+            response = await client.post(f"http://127.0.0.1:8001/api/{path}", json=body)
+            return response.json()
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=f"Lỗi CRM POST proxy: {str(e)}")
 
 # Mount frontend folder for serving static client files
 frontend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "frontend"))
