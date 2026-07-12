@@ -342,20 +342,10 @@ const openSettingsBtn = document.getElementById("open-settings-btn");
 const settingsModal = document.getElementById("settings-modal");
 const closeSettingsBtn = document.getElementById("close-settings-btn");
 
-const productsFileInput = document.getElementById("products-file-input");
-const selectProductsBtn = document.getElementById("select-products-btn");
-const productsFileName = document.getElementById("products-file-name");
-const uploadProductsBtn = document.getElementById("upload-products-btn");
-
-const templatesFileInput = document.getElementById("templates-file-input");
-const selectTemplatesBtn = document.getElementById("select-templates-btn");
-const templatesFileName = document.getElementById("templates-file-name");
-const uploadTemplatesBtn = document.getElementById("upload-templates-btn");
-
-const customersFileInput = document.getElementById("customers-file-input");
-const selectCustomersBtn = document.getElementById("select-customers-btn");
-const customersFileName = document.getElementById("customers-file-name");
-const uploadCustomersBtn = document.getElementById("upload-customers-btn");
+const databaseFileInput = document.getElementById("database-file-input");
+const selectDatabaseBtn = document.getElementById("select-database-btn");
+const databaseFileName = document.getElementById("database-file-name");
+const uploadDatabaseBtn = document.getElementById("upload-database-btn");
 
 const modalStatusMsg = document.getElementById("modal-status-msg");
 
@@ -376,34 +366,34 @@ window.addEventListener("click", (e) => {
     }
 });
 
-// Products Upload File Binding
-selectProductsBtn.addEventListener("click", () => {
-    productsFileInput.click();
+// Database Upload File Binding
+selectDatabaseBtn.addEventListener("click", () => {
+    databaseFileInput.click();
 });
 
-productsFileInput.addEventListener("change", () => {
-    if (productsFileInput.files.length > 0) {
-        productsFileName.innerText = productsFileInput.files[0].name;
-        uploadProductsBtn.disabled = false;
+databaseFileInput.addEventListener("change", () => {
+    if (databaseFileInput.files.length > 0) {
+        databaseFileName.innerText = databaseFileInput.files[0].name;
+        uploadDatabaseBtn.disabled = false;
     } else {
-        productsFileName.innerText = "Chưa chọn file";
-        uploadProductsBtn.disabled = true;
+        databaseFileName.innerText = "Chưa chọn file";
+        uploadDatabaseBtn.disabled = true;
     }
 });
 
-uploadProductsBtn.addEventListener("click", async () => {
-    const file = productsFileInput.files[0];
+uploadDatabaseBtn.addEventListener("click", async () => {
+    const file = databaseFileInput.files[0];
     if (!file) return;
     
-    uploadProductsBtn.disabled = true;
-    uploadProductsBtn.innerText = "Đang tải...";
-    showModalStatus("Đang tải dữ liệu sản phẩm lên...", "info");
+    uploadDatabaseBtn.disabled = true;
+    uploadDatabaseBtn.innerText = "Đang tải...";
+    showModalStatus("Đang tải cơ sở dữ liệu lên...", "info");
     
     const formData = new FormData();
     formData.append("file", file);
     
     try {
-        const response = await fetch(`${AGENT_API_URL}/upload-products`, {
+        const response = await fetch(`${AGENT_API_URL}/upload-database`, {
             method: "POST",
             body: formData
         });
@@ -411,9 +401,9 @@ uploadProductsBtn.addEventListener("click", async () => {
         
         if (response.ok && result.status === "success") {
             showModalStatus(result.message, "success");
-            appendTraceLog("Đã nạp thành công CSDL Sản phẩm (Knowledge Base) mới!", "system");
-            productsFileInput.value = "";
-            productsFileName.innerText = "Chưa chọn file";
+            appendTraceLog(`Đã nạp thành công CSDL mới: ${file.name}!`, "system");
+            databaseFileInput.value = "";
+            databaseFileName.innerText = "Chưa chọn file";
             loadCRMAlerts();
         } else {
             showModalStatus(result.detail || "Upload thất bại", "error");
@@ -421,104 +411,8 @@ uploadProductsBtn.addEventListener("click", async () => {
     } catch (err) {
         showModalStatus(`Lỗi kết nối server: ${err.message}`, "error");
     } finally {
-        uploadProductsBtn.innerText = "Tải lên";
-    }
-});
-
-// Templates Upload File Binding
-selectTemplatesBtn.addEventListener("click", () => {
-    templatesFileInput.click();
-});
-
-templatesFileInput.addEventListener("change", () => {
-    if (templatesFileInput.files.length > 0) {
-        templatesFileName.innerText = templatesFileInput.files[0].name;
-        uploadTemplatesBtn.disabled = false;
-    } else {
-        templatesFileName.innerText = "Chưa chọn file";
-        uploadTemplatesBtn.disabled = true;
-    }
-});
-
-uploadTemplatesBtn.addEventListener("click", async () => {
-    const file = templatesFileInput.files[0];
-    if (!file) return;
-    
-    uploadTemplatesBtn.disabled = true;
-    uploadTemplatesBtn.innerText = "Đang tải...";
-    showModalStatus("Đang tải tệp tin mẫu lên...", "info");
-    
-    const formData = new FormData();
-    formData.append("file", file);
-    
-    try {
-        const response = await fetch(`${AGENT_API_URL}/upload-templates`, {
-            method: "POST",
-            body: formData
-        });
-        const result = await response.json();
-        
-        if (response.ok && result.status === "success") {
-            showModalStatus(result.message, "success");
-            appendTraceLog("Đã nạp thành công tệp tin Mẫu Email/Script mới!", "system");
-            templatesFileInput.value = "";
-            templatesFileName.innerText = "Chưa chọn file";
-        } else {
-            showModalStatus(result.detail || "Upload thất bại", "error");
-        }
-    } catch (err) {
-        showModalStatus(`Lỗi kết nối server: ${err.message}`, "error");
-    } finally {
-        uploadTemplatesBtn.innerText = "Tải lên";
-    }
-});
-
-// Customers Upload File Binding
-selectCustomersBtn.addEventListener("click", () => {
-    customersFileInput.click();
-});
-
-customersFileInput.addEventListener("change", () => {
-    if (customersFileInput.files.length > 0) {
-        customersFileName.innerText = customersFileInput.files[0].name;
-        uploadCustomersBtn.disabled = false;
-    } else {
-        customersFileName.innerText = "Chưa chọn file";
-        uploadCustomersBtn.disabled = true;
-    }
-});
-
-uploadCustomersBtn.addEventListener("click", async () => {
-    const file = customersFileInput.files[0];
-    if (!file) return;
-    
-    uploadCustomersBtn.disabled = true;
-    uploadCustomersBtn.innerText = "Đang tải...";
-    showModalStatus("Đang tải danh sách khách hàng lên...", "info");
-    
-    const formData = new FormData();
-    formData.append("file", file);
-    
-    try {
-        const response = await fetch(`${AGENT_API_URL}/upload-customers`, {
-            method: "POST",
-            body: formData
-        });
-        const result = await response.json();
-        
-        if (response.ok && result.status === "success") {
-            showModalStatus(result.message, "success");
-            appendTraceLog("Đã nạp thành công CSDL Khách hàng (customers.json) mới!", "system");
-            customersFileInput.value = "";
-            customersFileName.innerText = "Chưa chọn file";
-            loadCRMAlerts();
-        } else {
-            showModalStatus(result.detail || "Upload thất bại", "error");
-        }
-    } catch (err) {
-        showModalStatus(`Lỗi kết nối server: ${err.message}`, "error");
-    } finally {
-        uploadCustomersBtn.innerText = "Tải lên";
+        uploadDatabaseBtn.disabled = false;
+        uploadDatabaseBtn.innerText = "Tải lên";
     }
 });
 

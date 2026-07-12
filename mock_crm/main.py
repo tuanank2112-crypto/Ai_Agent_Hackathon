@@ -5,6 +5,8 @@ from typing import List, Optional
 import datetime
 import json
 import os
+import csv
+import io
 
 from fastapi.middleware.cors import CORSMiddleware
 from mock_crm.data import CUSTOMERS, OPPORTUNITIES, INTERACTIONS, CAMPAIGNS
@@ -44,8 +46,18 @@ class CallScriptCreate(BaseModel):
 
 # Live customer loader
 CUSTOMERS_JSON_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "customers.json"))
+UNIFIED_DB_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "unified_db.json"))
 
 def get_live_customers():
+    if os.path.exists(UNIFIED_DB_PATH):
+        try:
+            with open(UNIFIED_DB_PATH, "r", encoding="utf-8") as f:
+                db = json.load(f)
+                if isinstance(db, list):
+                    return db
+                return db.get("customers", [])
+        except Exception:
+            pass
     if os.path.exists(CUSTOMERS_JSON_PATH):
         try:
             with open(CUSTOMERS_JSON_PATH, "r", encoding="utf-8") as f:
@@ -53,6 +65,33 @@ def get_live_customers():
         except Exception:
             pass
     return CUSTOMERS
+
+def find_customer_in_db(customer_id: str):
+    db_data = get_database()
+    records = db_data if isinstance(db_data, list) else db_data.get("customers", [])
+    cid_clean = str(customer_id).strip().upper()
+    for r in records:
+        for key in ["id", "customer_id", "Mã bệnh nhân", "Mã khách hàng", "mã", "Mã", "patient_id", "Mã BN", "Mã số"]:
+            if key in r and str(r[key]).strip().upper() == cid_clean:
+                return r
+        for val in r.values():
+            if str(val).strip().upper() == cid_clean:
+                return r
+    return None
+
+def get_database():
+    if os.path.exists(UNIFIED_DB_PATH):
+        try:
+            with open(UNIFIED_DB_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    fallback_db = {
+        "customers": get_live_customers(),
+        "products": get_products_fallback(),
+        "templates": get_templates_fallback()
+    }
+    return fallback_db
 
 # Routes
 @app.get("/api/customers")
@@ -66,7 +105,6 @@ def get_customers(due_within_days: Optional[int] = None):
         return live_customers
         
     filtered = []
-    # Set mock current date to 2026-07-10 (matching metadata date)
     today = datetime.date(2026, 7, 10)
     
     for c in live_customers:
@@ -82,10 +120,9 @@ def get_customers(due_within_days: Optional[int] = None):
 
 @app.get("/api/customers/{customer_id}")
 def get_customer_detail(customer_id: str):
-    live_customers = get_live_customers()
-    for c in live_customers:
-        if c["id"] == customer_id:
-            return c
+    c = find_customer_in_db(customer_id)
+    if c:
+        return c
     raise HTTPException(status_code=404, detail="Customer not found")
 
 @app.get("/api/customers/{customer_id}/opportunities")
@@ -173,8 +210,7 @@ def create_call_script(payload: CallScriptCreate):
 PRODUCTS_KB_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "products_kb.json"))
 TEMPLATES_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "templates.json"))
 
-@app.get("/api/products")
-def get_products(category: Optional[str] = None):
+def get_products_fallback(category: Optional[str] = None):
     if not os.path.exists(PRODUCTS_KB_PATH):
         return []
     with open(PRODUCTS_KB_PATH, "r", encoding="utf-8") as f:
@@ -183,8 +219,7 @@ def get_products(category: Optional[str] = None):
         return [p for p in products if p.get("category", "").lower() == category.lower()]
     return products
 
-@app.get("/api/templates")
-def get_templates(type: Optional[str] = None):
+def get_templates_fallback(type: Optional[str] = None):
     if not os.path.exists(TEMPLATES_PATH):
         return []
     with open(TEMPLATES_PATH, "r", encoding="utf-8") as f:
@@ -193,38 +228,72 @@ def get_templates(type: Optional[str] = None):
         return [t for t in templates if t.get("type", "").lower() == type.lower()]
     return templates
 
-@app.post("/api/upload-products")
-async def upload_products(file: UploadFile = File(...)):
-    try:
-        contents = await file.read()
-        parsed = json.loads(contents.decode("utf-8"))
-        with open(PRODUCTS_KB_PATH, "w", encoding="utf-8") as f:
-            json.dump(parsed, f, ensure_ascii=False, indent=2)
-        return {"status": "success", "message": "Đã cập nhật danh mục sản phẩm (Knowledge Base) thành công!"}
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Lỗi nạp file JSON sản phẩm: {str(e)}")
+@app.get("/api/products")
+def get_products(category: Optional[str] = None):
+    if os.path.exists(UNIFIED_DB_PATH):
+        try:
+            with open(UNIFIED_DB_PATH, "r", encoding="utf-8") as f:
+                db = json.load(f)
+                if isinstance(db, dict) and "products" in db:
+                    products = db["products"]
+                elif isinstance(db, list):
+                    products = db
+                else:
+                    products = []
+                if category:
+                    return [p for p in products if str(p.get("category", "")).lower() == category.lower()]
+                return products
+        except Exception:
+            pass
+    return get_products_fallback(category)
 
-@app.post("/api/upload-templates")
-async def upload_templates(file: UploadFile = File(...)):
-    try:
-        contents = await file.read()
-        parsed = json.loads(contents.decode("utf-8"))
-        with open(TEMPLATES_PATH, "w", encoding="utf-8") as f:
-            json.dump(parsed, f, ensure_ascii=False, indent=2)
-        return {"status": "success", "message": "Đã cập nhật mẫu email/script thành công!"}
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Lỗi nạp file JSON template: {str(e)}")
+@app.get("/api/templates")
+def get_templates(type: Optional[str] = None):
+    if os.path.exists(UNIFIED_DB_PATH):
+        try:
+            with open(UNIFIED_DB_PATH, "r", encoding="utf-8") as f:
+                db = json.load(f)
+                if isinstance(db, dict) and "templates" in db:
+                    templates = db["templates"]
+                else:
+                    templates = []
+                if type:
+                    return [t for t in templates if str(t.get("type", "")).lower() == type.lower()]
+                return templates
+        except Exception:
+            pass
+    return get_templates_fallback(type)
 
-@app.post("/api/upload-customers")
-async def upload_customers(file: UploadFile = File(...)):
+@app.get("/api/database")
+def get_database_route():
+    return get_database()
+
+@app.post("/api/upload-database")
+async def upload_database(file: UploadFile = File(...)):
     try:
         contents = await file.read()
-        parsed = json.loads(contents.decode("utf-8"))
-        with open(CUSTOMERS_JSON_PATH, "w", encoding="utf-8") as f:
-            json.dump(parsed, f, ensure_ascii=False, indent=2)
-        return {"status": "success", "message": "Đã cập nhật danh sách khách hàng (customers.json) thành công!"}
+        filename = file.filename.lower()
+        
+        if filename.endswith(".csv"):
+            decoded = contents.decode("utf-8-sig")
+            csv_file = io.StringIO(decoded)
+            reader = csv.DictReader(csv_file)
+            parsed = list(reader)
+            with open(UNIFIED_DB_PATH, "w", encoding="utf-8") as f:
+                json.dump(parsed, f, ensure_ascii=False, indent=2)
+            return {"status": "success", "message": f"Đã nạp file CSV '{file.filename}' thành công! ({len(parsed)} bản ghi)"}
+            
+        elif filename.endswith(".json"):
+            parsed = json.loads(contents.decode("utf-8"))
+            with open(UNIFIED_DB_PATH, "w", encoding="utf-8") as f:
+                json.dump(parsed, f, ensure_ascii=False, indent=2)
+            count = len(parsed) if isinstance(parsed, list) else (len(parsed.get("customers", [])) if isinstance(parsed, dict) else 1)
+            return {"status": "success", "message": f"Đã nạp file JSON '{file.filename}' thành công! ({count} bản ghi)"}
+            
+        else:
+            raise HTTPException(status_code=400, detail="Chỉ hỗ trợ tải lên file định dạng .json hoặc .csv")
     except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Lỗi nạp file JSON khách hàng: {str(e)}")
+        raise HTTPException(status_code=400, detail=f"Lỗi nạp file dữ liệu: {str(e)}")
 
 if __name__ == "__main__":
     import uvicorn

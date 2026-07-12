@@ -9,7 +9,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 
 <body>
@@ -152,36 +152,16 @@
             </div>
             <div class="modal-body">
                 <p style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 15px;">
-                    Tải trực tiếp các tệp dữ liệu thô (.json) do Ban tổ chức cung cấp để cập nhật nóng cơ sở dữ liệu CRM Sandbox và ngữ cảnh phân tích của AI.
+                    Tải trực tiếp tệp cơ sở dữ liệu (.json hoặc .csv) để cập nhật nóng CSDL CRM Sandbox và ngữ cảnh phân tích của trợ lý AI.
                 </p>
                 
                 <div class="upload-section">
-                    <label class="upload-label" style="font-weight: bold; display: block; margin-bottom: 8px; font-size: 13px;">📚 Cơ sở tri thức sản phẩm (products_kb.json):</label>
+                    <label class="upload-label" style="font-weight: bold; display: block; margin-bottom: 8px; font-size: 13px;">📊 Cơ sở dữ liệu hợp nhất (JSON hoặc CSV):</label>
                     <div class="upload-row" style="display: flex; align-items: center; gap: 10px;">
-                        <input type="file" id="products-file-input" accept=".json" style="display:none;">
-                        <button class="btn btn-secondary btn-sm" id="select-products-btn" style="cursor: pointer;">Chọn file JSON...</button>
-                        <span class="file-name-label" id="products-file-name" style="font-size: 12px; color: var(--text-secondary); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Chưa chọn file</span>
-                        <button class="btn btn-primary btn-sm" id="upload-products-btn" style="cursor: pointer;" disabled>Tải lên</button>
-                    </div>
-                </div>
-                
-                <div class="upload-section" style="margin-top: 20px;">
-                    <label class="upload-label" style="font-weight: bold; display: block; margin-bottom: 8px; font-size: 13px;">✉️ Bản mẫu Email & Kịch bản cuộc gọi (templates.json):</label>
-                    <div class="upload-row" style="display: flex; align-items: center; gap: 10px;">
-                        <input type="file" id="templates-file-input" accept=".json" style="display:none;">
-                        <button class="btn btn-secondary btn-sm" id="select-templates-btn" style="cursor: pointer;">Chọn file JSON...</button>
-                        <span class="file-name-label" id="templates-file-name" style="font-size: 12px; color: var(--text-secondary); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Chưa chọn file</span>
-                        <button class="btn btn-primary btn-sm" id="upload-templates-btn" style="cursor: pointer;" disabled>Tải lên</button>
-                    </div>
-                </div>
-                
-                <div class="upload-section" style="margin-top: 20px;">
-                    <label class="upload-label" style="font-weight: bold; display: block; margin-bottom: 8px; font-size: 13px;">👥 Danh sách khách hàng (customers.json):</label>
-                    <div class="upload-row" style="display: flex; align-items: center; gap: 10px;">
-                        <input type="file" id="customers-file-input" accept=".json" style="display:none;">
-                        <button class="btn btn-secondary btn-sm" id="select-customers-btn" style="cursor: pointer;">Chọn file JSON...</button>
-                        <span class="file-name-label" id="customers-file-name" style="font-size: 12px; color: var(--text-secondary); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Chưa chọn file</span>
-                        <button class="btn btn-primary btn-sm" id="upload-customers-btn" style="cursor: pointer;" disabled>Tải lên</button>
+                        <input type="file" id="database-file-input" accept=".json,.csv" style="display:none;">
+                        <button class="btn btn-secondary btn-sm" id="select-database-btn" style="cursor: pointer;">Chọn file JSON/CSV...</button>
+                        <span class="file-name-label" id="database-file-name" style="font-size: 12px; color: var(--text-secondary); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Chưa chọn file</span>
+                        <button class="btn btn-primary btn-sm" id="upload-database-btn" style="cursor: pointer;" disabled>Tải lên</button>
                     </div>
                 </div>
                 
@@ -192,7 +172,7 @@
 
     <!-- Markdowns parser & our App JS -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="app.js?v=5"></script>
+    <script src="app.js?v=6"></script>
 </body>
 
 </html>

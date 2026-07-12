@@ -55,6 +55,18 @@ def get_audit_logs():
         lines = f.readlines()
     return [line.strip() for line in lines[-20:]] # Return last 20 logs
 
+def get_record_name(c):
+    for key in ["name", "Tên bệnh nhân", "Họ và tên", "Tên", "Tên khách hàng", "patient_name", "Khách hàng", "Họ tên"]:
+        if key in c:
+            return str(c[key])
+    return ""
+
+def get_record_id(c):
+    for key in ["id", "customer_id", "Mã bệnh nhân", "Mã khách hàng", "mã", "Mã", "patient_id", "Mã BN", "Mã số"]:
+        if key in c:
+            return str(c[key])
+    return None
+
 @app.post("/api/chat")
 async def chat_endpoint(request: ChatRequest):
     user_msg = request.message
@@ -68,19 +80,22 @@ async def chat_endpoint(request: ChatRequest):
     customers = []
     try:
         async with httpx.AsyncClient() as client:
-            cust_resp = await client.get("http://127.0.0.1:8001/api/customers")
-            if cust_resp.status_code == 200:
-                customers = cust_resp.json()
+            db_resp = await client.get("http://127.0.0.1:8001/api/database")
+            if db_resp.status_code == 200:
+                db_data = db_resp.json()
+                customers = db_data if isinstance(db_data, list) else db_data.get("customers", [])
     except Exception as e:
         trace_logs.append(f"Error fetching live customers for matching: {e}")
 
     matched_customer_id = None
     matched_customer_name = None
     for c in customers:
-        cname = c.get("name", "")
+        cname = get_record_name(c)
+        if not cname:
+            continue
         cname_lower = cname.lower()
         if cname_lower in prompt_lower or (len(cname_lower.split()) > 1 and cname_lower.split()[-1] in prompt_lower):
-            matched_customer_id = c.get("id")
+            matched_customer_id = get_record_id(c)
             matched_customer_name = cname
             break
     tool_called = "None"
@@ -251,35 +266,15 @@ async def chat_endpoint(request: ChatRequest):
         "action_required": action_required
     }
 
-@app.post("/api/upload-products")
-async def upload_products_proxy(file: UploadFile = File(...)):
+@app.post("/api/upload-database")
+async def upload_database_proxy(file: UploadFile = File(...)):
     async with httpx.AsyncClient() as client:
         try:
             files = {"file": (file.filename, await file.read(), file.content_type)}
-            response = await client.post("http://127.0.0.1:8001/api/upload-products", files=files)
+            response = await client.post("http://127.0.0.1:8001/api/upload-database", files=files)
             return response.json()
         except Exception as e:
-            raise HTTPException(status_code=500, detail=f"Lỗi proxy upload sản phẩm: {str(e)}")
-
-@app.post("/api/upload-templates")
-async def upload_templates_proxy(file: UploadFile = File(...)):
-    async with httpx.AsyncClient() as client:
-        try:
-            files = {"file": (file.filename, await file.read(), file.content_type)}
-            response = await client.post("http://127.0.0.1:8001/api/upload-templates", files=files)
-            return response.json()
-        except Exception as e:
-            raise HTTPException(status_code=500, detail=f"Lỗi proxy upload template: {str(e)}")
-
-@app.post("/api/upload-customers")
-async def upload_customers_proxy(file: UploadFile = File(...)):
-    async with httpx.AsyncClient() as client:
-        try:
-            files = {"file": (file.filename, await file.read(), file.content_type)}
-            response = await client.post("http://127.0.0.1:8001/api/upload-customers", files=files)
-            return response.json()
-        except Exception as e:
-            raise HTTPException(status_code=500, detail=f"Lỗi proxy upload khách hàng: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"Lỗi proxy upload cơ sở dữ liệu: {str(e)}")
 
 @app.get("/api/crm/{path:path}")
 async def crm_proxy_get(path: str, request: Request):
