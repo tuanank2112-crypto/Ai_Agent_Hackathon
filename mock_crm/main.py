@@ -287,7 +287,15 @@ async def upload_database(file: UploadFile = File(...)):
             parsed = json.loads(contents.decode("utf-8"))
             with open(UNIFIED_DB_PATH, "w", encoding="utf-8") as f:
                 json.dump(parsed, f, ensure_ascii=False, indent=2)
-            count = len(parsed) if isinstance(parsed, list) else (len(parsed.get("customers", [])) if isinstance(parsed, dict) else 1)
+            
+            if isinstance(parsed, list):
+                count = len(parsed)
+            elif isinstance(parsed, dict):
+                count = sum(len(v) for v in parsed.values() if isinstance(v, list))
+                if count == 0:
+                    count = len(parsed)
+            else:
+                count = 1
             return {"status": "success", "message": f"Đã nạp file JSON '{file.filename}' thành công! ({count} bản ghi)"}
             
         else:

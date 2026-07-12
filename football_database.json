@@ -1,0 +1,448 @@
+{
+  "coaches": [
+    {
+      "id": "HLV001",
+      "name": "Pep Guardiola",
+      "team": "Manchester City",
+      "nationality": "Tây Ban Nha",
+      "age": 55,
+      "role": "Huấn luyện viên trưởng",
+      "achievements": "6 chức vô địch Ngoại hạng Anh, 1 UEFA Champions League cùng Man City",
+      "contract_expiry": "2027-06-30"
+    },
+    {
+      "id": "HLV002",
+      "name": "Mikel Arteta",
+      "team": "Arsenal",
+      "nationality": "Tây Ban Nha",
+      "age": 44,
+      "role": "Huấn luyện viên trưởng",
+      "achievements": "1 FA Cup, 2 FA Community Shield",
+      "contract_expiry": "2027-06-30"
+    },
+    {
+      "id": "HLV003",
+      "name": "Carlo Ancelotti",
+      "team": "Real Madrid",
+      "nationality": "Ý",
+      "age": 67,
+      "role": "Huấn luyện viên trưởng",
+      "achievements": "5 chức vô địch UEFA Champions League, vô địch cả 5 giải đấu quốc gia lớn châu Âu",
+      "contract_expiry": "2026-06-30"
+    },
+    {
+      "id": "HLV004",
+      "name": "Arne Slot",
+      "team": "Liverpool",
+      "nationality": "Hà Lan",
+      "age": 47,
+      "role": "Huấn luyện viên trưởng",
+      "achievements": "Vô địch giải Hà Lan (Eredivisie) cùng Feyenoord",
+      "contract_expiry": "2027-06-30"
+    },
+    {
+      "id": "HLV005",
+      "name": "Enzo Maresca",
+      "team": "Chelsea",
+      "nationality": "Ý",
+      "age": 46,
+      "role": "Huấn luyện viên trưởng",
+      "achievements": "Vô địch giải Hạng nhất Anh (Championship) cùng Leicester City",
+      "contract_expiry": "2029-06-30"
+    },
+    {
+      "id": "HLV006",
+      "name": "Erik ten Hag",
+      "team": "Tự do",
+      "nationality": "Hà Lan",
+      "age": 56,
+      "role": "Không có",
+      "achievements": "1 FA Cup, 1 Carabao Cup cùng Manchester United",
+      "contract_expiry": "N/A"
+    },
+    {
+      "id": "HLV007",
+      "name": "Simone Inzaghi",
+      "team": "Inter Milan",
+      "nationality": "Ý",
+      "age": 50,
+      "role": "Huấn luyện viên trưởng",
+      "achievements": "1 chức vô địch Serie A, 2 Coppa Italia",
+      "contract_expiry": "2026-06-30"
+    },
+    {
+      "id": "HLV008",
+      "name": "Luis Enrique",
+      "team": "Paris Saint-Germain",
+      "nationality": "Tây Ban Nha",
+      "age": 56,
+      "role": "Huấn luyện viên trưởng",
+      "achievements": "1 UEFA Champions League cùng Barcelona, 1 Ligue 1 cùng PSG",
+      "contract_expiry": "2027-06-30"
+    },
+    {
+      "id": "HLV009",
+      "name": "Xabi Alonso",
+      "team": "Bayer Leverkusen",
+      "nationality": "Tây Ban Nha",
+      "age": 44,
+      "role": "Huấn luyện viên trưởng",
+      "achievements": "Bất bại giành chức vô địch Bundesliga 2023/24, 1 DFB-Pokal",
+      "contract_expiry": "2026-06-30"
+    },
+    {
+      "id": "HLV010",
+      "name": "Hansi Flick",
+      "team": "Barcelona",
+      "nationality": "Đức",
+      "age": 61,
+      "role": "Huấn luyện viên trưởng",
+      "achievements": "Cú ăn 6 vĩ đại cùng Bayern Munich năm 2020",
+      "contract_expiry": "2026-06-30"
+    }
+  ],
+  "scores": [
+    {
+      "match_id": "TYS001",
+      "home_team": "Manchester City",
+      "away_team": "Arsenal",
+      "score": "2 - 2",
+      "date": "2026-03-15",
+      "stadium": "Etihad",
+      "tournament": "Ngoại hạng Anh"
+    },
+    {
+      "match_id": "TYS002",
+      "home_team": "Real Madrid",
+      "away_team": "Barcelona",
+      "score": "3 - 2",
+      "date": "2026-04-22",
+      "stadium": "Santiago Bernabeu",
+      "tournament": "La Liga"
+    },
+    {
+      "match_id": "TYS003",
+      "home_team": "Liverpool",
+      "away_team": "Chelsea",
+      "score": "1 - 0",
+      "date": "2026-05-02",
+      "stadium": "Anfield",
+      "tournament": "Ngoại hạng Anh"
+    },
+    {
+      "match_id": "TYS004",
+      "home_team": "Bayern Munich",
+      "away_team": "Bayer Leverkusen",
+      "score": "1 - 2",
+      "date": "2026-04-18",
+      "stadium": "Allianz Arena",
+      "tournament": "Bundesliga"
+    },
+    {
+      "match_id": "TYS005",
+      "home_team": "Paris Saint-Germain",
+      "away_team": "Marseille",
+      "score": "3 - 0",
+      "date": "2026-03-29",
+      "stadium": "Parc des Princes",
+      "tournament": "Ligue 1"
+    },
+    {
+      "match_id": "TYS006",
+      "home_team": "Inter Milan",
+      "away_team": "AC Milan",
+      "score": "2 - 1",
+      "date": "2026-04-10",
+      "stadium": "San Siro",
+      "tournament": "Serie A"
+    },
+    {
+      "match_id": "TYS007",
+      "home_team": "Arsenal",
+      "away_team": "Manchester United",
+      "score": "3 - 1",
+      "date": "2026-05-12",
+      "stadium": "Emirates",
+      "tournament": "Ngoại hạng Anh"
+    },
+    {
+      "match_id": "TYS008",
+      "home_team": "Borussia Dortmund",
+      "away_team": "Real Madrid",
+      "score": "0 - 2",
+      "date": "2026-06-01",
+      "stadium": "Wembley",
+      "tournament": "Champions League Chung kết"
+    },
+    {
+      "match_id": "TYS009",
+      "home_team": "Aston Villa",
+      "away_team": "Tottenham Hotspur",
+      "score": "2 - 3",
+      "date": "2026-05-19",
+      "stadium": "Villa Park",
+      "tournament": "Ngoại hạng Anh"
+    },
+    {
+      "match_id": "TYS010",
+      "home_team": "Hà Nội FC",
+      "away_team": "Thép Xanh Nam Định",
+      "score": "2 - 2",
+      "date": "2026-06-25",
+      "stadium": "Hàng Đẫy",
+      "tournament": "V-League 1"
+    },
+    {
+      "match_id": "TYS011",
+      "home_team": "Hoàng Anh Gia Lai",
+      "away_team": "Công An Hà Nội",
+      "score": "1 - 2",
+      "date": "2026-06-26",
+      "stadium": "Pleiku",
+      "tournament": "V-League 1"
+    },
+    {
+      "match_id": "TYS012",
+      "home_team": "Manchester United",
+      "away_team": "Liverpool",
+      "score": "0 - 3",
+      "date": "2026-03-01",
+      "stadium": "Old Trafford",
+      "tournament": "Ngoại hạng Anh"
+    },
+    {
+      "match_id": "TYS013",
+      "home_team": "Juventus",
+      "away_team": "Napoli",
+      "score": "1 - 1",
+      "date": "2026-04-05",
+      "stadium": "Allianz Stadium",
+      "tournament": "Serie A"
+    },
+    {
+      "match_id": "TYS014",
+      "home_team": "Atletico Madrid",
+      "away_team": "Real Madrid",
+      "score": "1 - 1",
+      "date": "2026-03-22",
+      "stadium": "Metropolitano",
+      "tournament": "La Liga"
+    },
+    {
+      "match_id": "TYS015",
+      "home_team": "Bayer Leverkusen",
+      "away_team": "Stuttgart",
+      "score": "3 - 1",
+      "date": "2026-05-10",
+      "stadium": "BayArena",
+      "tournament": "Bundesliga"
+    },
+    {
+      "match_id": "TYS016",
+      "home_team": "Chelsea",
+      "away_team": "Arsenal",
+      "score": "0 - 2",
+      "date": "2026-02-14",
+      "stadium": "Stamford Bridge",
+      "tournament": "Ngoại hạng Anh"
+    },
+    {
+      "match_id": "TYS017",
+      "home_team": "Porto",
+      "away_team": "Benfica",
+      "score": "2 - 0",
+      "date": "2026-04-30",
+      "stadium": "Dragao",
+      "tournament": "Liga Portugal"
+    },
+    {
+      "match_id": "TYS018",
+      "home_team": "Ajax Amsterdam",
+      "away_team": "Feyenoord",
+      "score": "2 - 3",
+      "date": "2026-04-12",
+      "stadium": "Johan Cruyff Arena",
+      "tournament": "Eredivisie"
+    },
+    {
+      "match_id": "TYS019",
+      "home_team": "Celtic",
+      "away_team": "Rangers",
+      "score": "3 - 0",
+      "date": "2026-05-08",
+      "stadium": "Celtic Park",
+      "tournament": "Premiership Scotland"
+    },
+    {
+      "match_id": "TYS020",
+      "home_team": "Bình Dương FC",
+      "away_team": "Thành phố Hồ Chí Minh",
+      "score": "1 - 0",
+      "date": "2026-06-27",
+      "stadium": "Gò Đậu",
+      "tournament": "V-League 1"
+    }
+  ],
+  "articles": [
+    {
+      "article_id": "TUC001",
+      "title": "Pep Guardiola đạt thỏa thuận gia hạn hợp đồng với Manchester City thêm 1 năm",
+      "summary": "Chiến lược gia người Tây Ban Nha quyết định tiếp tục gắn bó với nửa xanh thành Manchester đến mùa hè năm 2027 bất chấp các cáo buộc tài chính nhắm vào CLB.",
+      "date": "2026-03-20",
+      "author": "Nguyễn Minh",
+      "category": "Ngoại hạng Anh"
+    },
+    {
+      "article_id": "TUC002",
+      "title": "Real Madrid hoàn thành cú đúp danh hiệu La Liga và Champions League",
+      "summary": "Chiến thắng thuyết phục trước Dortmund ở trận chung kết Wembley giúp HLV Carlo Ancelotti có lần thứ 5 nâng cao chiếc cúp bạc danh giá châu Âu.",
+      "date": "2026-06-02",
+      "author": "Đoàn Lê",
+      "category": "Champions League"
+    },
+    {
+      "article_id": "TUC003",
+      "title": "Kỷ nguyên mới tại Liverpool dưới thời tân HLV Arne Slot đầy hứa hẹn",
+      "summary": "Chuỗi trận giao hữu ấn tượng mùa hè cho thấy triết lý kiểm soát bóng của nhà cầm quân người Hà Lan đang dần thẩm thấu vào lối chơi của Lữ đoàn đỏ.",
+      "date": "2026-06-15",
+      "author": "Trần Hải",
+      "category": "Ngoại hạng Anh"
+    },
+    {
+      "article_id": "TUC004",
+      "title": "Thép Xanh Nam Định chính thức vô địch V-League 1 mùa giải 2025/2026",
+      "summary": "Sự xuất sắc của các ngoại binh cùng chiến thuật hợp lý của ban huấn luyện giúp đội bóng thành Nam lên ngôi vương trước 2 vòng đấu.",
+      "date": "2026-06-28",
+      "author": "Phạm Vũ",
+      "category": "V-League 1"
+    },
+    {
+      "article_id": "TUC005",
+      "title": "Arsenal chiêu mộ thành công tiền vệ ngôi sao từ Serie A giá 65 triệu Euro",
+      "summary": "Mikel Arteta tiếp tục bổ sung chất thép cho tuyến giữa bằng bản hợp đồng đắt giá nhằm chuẩn bị cho cuộc đua vô địch cam go sắp tới.",
+      "date": "2026-07-05",
+      "author": "Hoàng Nam",
+      "category": "Chuyển nhượng"
+    },
+    {
+      "article_id": "TUC006",
+      "title": "Kylian Mbappe chính thức ra mắt hoành tráng trước 80.000 khán giả Real Madrid",
+      "summary": "Tiền đạo người Pháp hoàn thành giấc mơ từ thuở nhỏ khi khoác lên mình chiếc áo số 9 tại thánh đường Santiago Bernabeu.",
+      "date": "2026-06-10",
+      "author": "Đoàn Lê",
+      "category": "La Liga"
+    },
+    {
+      "article_id": "TUC007",
+      "title": "HLV Hansi Flick mang phong cách tập luyện thiết quân luật đến Barcelona",
+      "summary": "Các buổi tập thể lực cường độ cao đang là trọng tâm của Barca dưới triều đại Flick nhằm cải thiện sức bền cho các cầu thủ trẻ.",
+      "date": "2026-07-02",
+      "author": "Bảo Lâm",
+      "category": "La Liga"
+    },
+    {
+      "article_id": "TUC008",
+      "title": "Harry Kane giành chiếc giày vàng châu Âu với 36 bàn thắng tại Bundesliga",
+      "summary": "Dù Bayern Munich lỡ hẹn với chiếc đĩa bạc, tiền đạo người Anh vẫn trải qua một mùa giải cá nhân bùng nổ vô tiền khoáng hậu.",
+      "date": "2026-05-25",
+      "author": "Quốc Trung",
+      "category": "Bundesliga"
+    },
+    {
+      "article_id": "TUC009",
+      "title": "Manchester United bổ nhiệm giám đốc thể thao mới tái thiết cấu trúc CLB",
+      "summary": "Tập đoàn INEOS tiếp tục cải tổ sâu rộng bộ máy thượng tầng Quỷ đỏ với tham vọng sớm đưa CLB quay trở lại vị thế đỉnh cao.",
+      "date": "2026-04-15",
+      "author": "Trần Hải",
+      "category": "Ngoại hạng Anh"
+    },
+    {
+      "article_id": "TUC010",
+      "title": "Đội tuyển Việt Nam tích cực chuẩn bị cho chiến dịch ASEAN Cup cuối năm",
+      "summary": "HLV trưởng công bố danh sách tập trung ngắn hạn với nhiều gương mặt trẻ triển vọng nhằm thử nghiệm các sơ đồ chiến thuật mới.",
+      "date": "2026-07-10",
+      "author": "Nguyễn Minh",
+      "category": "Đội tuyển Quốc gia"
+    },
+    {
+      "article_id": "TUC011",
+      "title": "Bất ngờ Bayer Leverkusen giữ chân thành công Xabi Alonso thêm 1 mùa giải",
+      "summary": "Nhà cầm quân người Tây Ban Nha quyết định từ chối các ông lớn để tiếp tục dẫn dắt Leverkusen chinh chiến tại Champions League.",
+      "date": "2026-04-28",
+      "author": "Bảo Lâm",
+      "category": "Bundesliga"
+    },
+    {
+      "article_id": "TUC012",
+      "title": "Bóng đá Ý thống trị các giải đấu cúp châu Âu với 3 đại diện lọt vào bán kết",
+      "summary": "Lối đá kỷ luật kết hợp khoa học chiến thuật hiện đại giúp Serie A khẳng định lại vị thế ông lớn trên bản đồ bóng đá lục địa già.",
+      "date": "2026-05-05",
+      "author": "Quốc Trung",
+      "category": "Serie A"
+    },
+    {
+      "article_id": "TUC013",
+      "title": "Lão tướng Luka Modric gia hạn hợp đồng thêm 1 năm với Real Madrid",
+      "summary": "Nhạc trưởng người Croatia chấp nhận giảm lương để tiếp tục cống hiến kinh nghiệm quý báu cho dàn sao trẻ của Kền kền trắng.",
+      "date": "2026-06-05",
+      "author": "Đoàn Lê",
+      "category": "La Liga"
+    },
+    {
+      "article_id": "TUC014",
+      "title": "Chelsea công bố khoản lỗ tài chính kỷ lục nhưng cam kết không vi phạm luật công bằng tài chính",
+      "summary": "Ban lãnh đạo The Blues tự tin các thương vụ bán cầu thủ trẻ và hợp tác thương mại mới sẽ giúp đội bóng cân bằng sổ sách kế toán.",
+      "date": "2026-03-31",
+      "author": "Hoàng Nam",
+      "category": "Ngoại hạng Anh"
+    },
+    {
+      "article_id": "TUC015",
+      "title": "Công nghệ VAR thế hệ mới sử dụng AI tự động xác định việt vị nhanh gấp 3 lần",
+      "summary": "FIFA công bố thử nghiệm thành công hệ thống camera hồng ngoại kết hợp trí tuệ nhân tạo rút ngắn thời gian kiểm tra việt vị xuống còn 10 giây.",
+      "date": "2026-06-20",
+      "author": "Phạm Vũ",
+      "category": "Công nghệ thể thao"
+    },
+    {
+      "article_id": "TUC016",
+      "title": "Erling Haaland lập cú hat-trick thứ 8 tại Ngoại hạng Anh san bằng kỷ lục",
+      "summary": "Tiền đạo người Na Uy tàn phá hàng phòng ngự đối phương bằng màn trình diễn cá nhân không thể ngăn cản tại vòng đấu thứ 28.",
+      "date": "2026-03-12",
+      "author": "Nguyễn Minh",
+      "category": "Ngoại hạng Anh"
+    },
+    {
+      "article_id": "TUC017",
+      "title": "PSG nhắm siêu sao chạy cánh Ngoại hạng Anh thay thế vị trí Mbappe để lại",
+      "summary": "Gã nhà giàu nước Pháp sẵn sàng đặt lên bàn đàm phán 120 triệu Euro để thuyết phục đội bóng Anh nhả người trong kỳ chuyển nhượng hè.",
+      "date": "2026-06-18",
+      "author": "Hoàng Nam",
+      "category": "Chuyển nhượng"
+    },
+    {
+      "article_id": "TUC018",
+      "title": "LĐBĐ châu Âu công bố tăng tiền thưởng Champions League lên 2.5 tỷ Euro",
+      "summary": "Thể thức thi đấu mới tăng số lượng trận đấu vòng bảng giúp tăng doanh thu bản quyền truyền hình đáng kể cho các CLB tham dự.",
+      "date": "2026-04-10",
+      "author": "Quốc Trung",
+      "category": "Champions League"
+    },
+    {
+      "article_id": "TUC019",
+      "title": "Sân vận động Camp Nou mới hoàn thiện 80% tiến độ dự kiến đón khách cuối năm",
+      "summary": "Ban lãnh đạo Barca thông báo dự án sửa chữa nâng cấp sân nhà đang đi đúng lộ trình và sẽ sớm mở cửa đón 105.000 khán giả.",
+      "date": "2026-07-08",
+      "author": "Bảo Lâm",
+      "category": "La Liga"
+    },
+    {
+      "article_id": "TUC020",
+      "title": "Cuộc đua trụ hạng V-League 1 nóng bỏng đến những vòng đấu cuối cùng",
+      "summary": "Ba câu lạc bộ đang bám đuổi sát sao về mặt điểm số khiến loạt trận chung kết ngược hứa hẹn nhiều kịch tính và bất ngờ.",
+      "date": "2026-06-20",
+      "author": "Phạm Vũ",
+      "category": "V-League 1"
+    }
+  ]
+}
