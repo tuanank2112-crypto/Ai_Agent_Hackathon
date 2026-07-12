@@ -299,6 +299,15 @@ async def upload_database_proxy(append: bool = False, file: UploadFile = File(..
         except Exception as e:
             raise HTTPException(status_code=500, detail=f"Lỗi proxy upload cơ sở dữ liệu: {str(e)}")
 
+@app.delete("/api/upload-database")
+async def delete_database_proxy():
+    async with httpx.AsyncClient() as client:
+        try:
+            response = await client.delete("http://127.0.0.1:8001/api/database")
+            return response.json()
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=f"Lỗi proxy xóa cơ sở dữ liệu: {str(e)}")
+
 @app.get("/api/crm/{path:path}")
 async def crm_proxy_get(path: str, request: Request):
     async with httpx.AsyncClient() as client:

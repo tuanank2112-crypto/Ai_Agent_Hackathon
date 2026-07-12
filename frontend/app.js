@@ -420,6 +420,39 @@ uploadDatabaseBtn.addEventListener("click", async () => {
     }
 });
 
+const clearDatabaseBtn = document.getElementById("clear-database-btn");
+if (clearDatabaseBtn) {
+    clearDatabaseBtn.addEventListener("click", async () => {
+        if (!confirm("Bạn có chắc chắn muốn xóa toàn bộ dữ liệu tùy biến đã nạp và quay về CSDL mặc định của Bank A không?")) {
+            return;
+        }
+        
+        clearDatabaseBtn.disabled = true;
+        clearDatabaseBtn.innerText = "Đang xóa...";
+        showModalStatus("Đang dọn dẹp cơ sở dữ liệu...", "info");
+        
+        try {
+            const response = await fetch(`${AGENT_API_URL}/upload-database`, {
+                method: "DELETE"
+            });
+            const result = await response.json();
+            
+            if (response.ok && result.status === "success") {
+                showModalStatus(result.message, "success");
+                appendTraceLog("Đã dọn dẹp CSDL tùy biến, khôi phục CSDL mặc định!", "system");
+                loadCRMAlerts();
+            } else {
+                showModalStatus(result.detail || "Xóa thất bại", "error");
+            }
+        } catch (err) {
+            showModalStatus(`Lỗi kết nối server: ${err.message}`, "error");
+        } finally {
+            clearDatabaseBtn.disabled = false;
+            clearDatabaseBtn.innerText = "🗑️ Xóa toàn bộ dữ liệu";
+        }
+    });
+}
+
 function showModalStatus(text, type) {
     modalStatusMsg.innerText = text;
     modalStatusMsg.className = `modal-status-message ${type}`;

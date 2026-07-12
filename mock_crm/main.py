@@ -350,6 +350,16 @@ async def upload_database(append: bool = False, file: UploadFile = File(...)):
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Lỗi nạp file dữ liệu: {str(e)}")
 
+@app.delete("/api/database")
+def delete_database():
+    if os.path.exists(UNIFIED_DB_PATH):
+        try:
+            os.remove(UNIFIED_DB_PATH)
+            return {"status": "success", "message": "Đã xóa toàn bộ CSDL tùy biến. Hệ thống quay về dữ liệu mặc định!"}
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=f"Không thể xóa tệp tin CSDL: {str(e)}")
+    return {"status": "success", "message": "Dữ liệu tùy biến trống. Đang sử dụng dữ liệu mặc định."}
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="127.0.0.1", port=8001)
