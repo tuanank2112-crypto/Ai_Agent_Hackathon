@@ -269,22 +269,69 @@ def get_database_route():
     return get_database()
 
 @app.post("/api/upload-database")
-async def upload_database(file: UploadFile = File(...)):
+async def upload_database(append: bool = False, file: UploadFile = File(...)):
     try:
         contents = await file.read()
         filename = file.filename.lower()
         
+        existing_data = None
+        if append and os.path.exists(UNIFIED_DB_PATH):
+            try:
+                with open(UNIFIED_DB_PATH, "r", encoding="utf-8") as f:
+                    existing_data = json.load(f)
+            except Exception:
+                pass
+
         if filename.endswith(".csv"):
             decoded = contents.decode("utf-8-sig")
             csv_file = io.StringIO(decoded)
             reader = csv.DictReader(csv_file)
             parsed = list(reader)
+            
+            if append and existing_data is not None:
+                if isinstance(existing_data, list):
+                    existing_data.extend(parsed)
+                    parsed = existing_data
+                elif isinstance(existing_data, dict):
+                    list_keys = [k for k, v in existing_data.items() if isinstance(v, list)]
+                    if list_keys:
+                        existing_data[list_keys[0]].extend(parsed)
+                    else:
+                        existing_data["customers"] = parsed
+                    parsed = existing_data
+            
             with open(UNIFIED_DB_PATH, "w", encoding="utf-8") as f:
                 json.dump(parsed, f, ensure_ascii=False, indent=2)
-            return {"status": "success", "message": f"Đã nạp file CSV '{file.filename}' thành công! ({len(parsed)} bản ghi)"}
+            
+            if isinstance(parsed, list):
+                count = len(parsed)
+            else:
+                count = sum(len(v) for v in parsed.values() if isinstance(v, list))
+            
+            return {"status": "success", "message": f"Đã nạp file CSV '{file.filename}' thành công! (Tổng cộng {count} bản ghi trong hệ thống)"}
             
         elif filename.endswith(".json"):
             parsed = json.loads(contents.decode("utf-8"))
+            
+            if append and existing_data is not None:
+                if isinstance(existing_data, list) and isinstance(parsed, list):
+                    existing_data.extend(parsed)
+                    parsed = existing_data
+                elif isinstance(existing_data, dict) and isinstance(parsed, dict):
+                    for key, val in parsed.items():
+                        if key in existing_data and isinstance(existing_data[key], list) and isinstance(val, list):
+                            existing_data[key].extend(val)
+                        else:
+                            existing_data[key] = val
+                    parsed = existing_data
+                elif isinstance(existing_data, dict) and isinstance(parsed, list):
+                    list_keys = [k for k, v in existing_data.items() if isinstance(v, list)]
+                    if list_keys:
+                        existing_data[list_keys[0]].extend(parsed)
+                    else:
+                        existing_data["customers"] = parsed
+                    parsed = existing_data
+            
             with open(UNIFIED_DB_PATH, "w", encoding="utf-8") as f:
                 json.dump(parsed, f, ensure_ascii=False, indent=2)
             
@@ -296,7 +343,7 @@ async def upload_database(file: UploadFile = File(...)):
                     count = len(parsed)
             else:
                 count = 1
-            return {"status": "success", "message": f"Đã nạp file JSON '{file.filename}' thành công! ({count} bản ghi)"}
+            return {"status": "success", "message": f"Đã nạp file JSON '{file.filename}' thành công! (Tổng cộng {count} bản ghi trong hệ thống)"}
             
         else:
             raise HTTPException(status_code=400, detail="Chỉ hỗ trợ tải lên file định dạng .json hoặc .csv")

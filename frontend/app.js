@@ -389,11 +389,14 @@ uploadDatabaseBtn.addEventListener("click", async () => {
     uploadDatabaseBtn.innerText = "Đang tải...";
     showModalStatus("Đang tải cơ sở dữ liệu lên...", "info");
     
+    const appendCheckbox = document.getElementById("append-data-checkbox");
+    const isAppend = appendCheckbox ? appendCheckbox.checked : false;
+    
     const formData = new FormData();
     formData.append("file", file);
     
     try {
-        const response = await fetch(`${AGENT_API_URL}/upload-database`, {
+        const response = await fetch(`${AGENT_API_URL}/upload-database?append=${isAppend}`, {
             method: "POST",
             body: formData
         });
@@ -404,6 +407,7 @@ uploadDatabaseBtn.addEventListener("click", async () => {
             appendTraceLog(`Đã nạp thành công CSDL mới: ${file.name}!`, "system");
             databaseFileInput.value = "";
             databaseFileName.innerText = "Chưa chọn file";
+            if (appendCheckbox) appendCheckbox.checked = false;
             loadCRMAlerts();
         } else {
             showModalStatus(result.detail || "Upload thất bại", "error");

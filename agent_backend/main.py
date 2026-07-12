@@ -290,11 +290,11 @@ async def chat_endpoint(request: ChatRequest):
     }
 
 @app.post("/api/upload-database")
-async def upload_database_proxy(file: UploadFile = File(...)):
+async def upload_database_proxy(append: bool = False, file: UploadFile = File(...)):
     async with httpx.AsyncClient() as client:
         try:
             files = {"file": (file.filename, await file.read(), file.content_type)}
-            response = await client.post("http://127.0.0.1:8001/api/upload-database", files=files)
+            response = await client.post("http://127.0.0.1:8001/api/upload-database", params={"append": append}, files=files)
             return response.json()
         except Exception as e:
             raise HTTPException(status_code=500, detail=f"Lỗi proxy upload cơ sở dữ liệu: {str(e)}")
