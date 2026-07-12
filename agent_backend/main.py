@@ -83,7 +83,15 @@ async def chat_endpoint(request: ChatRequest):
             db_resp = await client.get("http://127.0.0.1:8001/api/database")
             if db_resp.status_code == 200:
                 db_data = db_resp.json()
-                customers = db_data if isinstance(db_data, list) else db_data.get("customers", [])
+                if isinstance(db_data, list):
+                    customers = db_data
+                elif isinstance(db_data, dict):
+                    if "customers" in db_data:
+                        customers = db_data["customers"]
+                    else:
+                        for val in db_data.values():
+                            if isinstance(val, list):
+                                customers.extend(val)
     except Exception as e:
         trace_logs.append(f"Error fetching live customers for matching: {e}")
 
@@ -172,14 +180,22 @@ async def chat_endpoint(request: ChatRequest):
                     
                 else:
                     tool_called = "get_base_context"
-                    trace_logs.append("No specific intent matched. Compiling default base context (All Customers + Products list)...")
+                    trace_logs.append("No specific intent matched. Compiling default base context...")
                     try:
-                        # Fetch products list
-                        prod_res = await session.call_tool("query_product_knowledge", {})
-                        crm_context = (
-                            f"=== DANH SÁCH TẤT CẢ KHÁCH HÀNG TRONG HỆ THỐNG ===\n{json.dumps(customers, ensure_ascii=False, indent=2)}\n\n"
-                            f"=== DANH MỤC SẢN PHẨM / DỊCH VỤ ===\n{prod_res.content[0].text}"
-                        )
+                        async with httpx.AsyncClient() as client:
+                            db_resp = await client.get("http://127.0.0.1:8001/api/database")
+                            db_data = db_resp.json()
+                        
+                        if isinstance(db_data, dict) and not ("customers" in db_data or "products" in db_data):
+                            crm_context = json.dumps(db_data, ensure_ascii=False, indent=2)
+                        elif isinstance(db_data, list):
+                            crm_context = json.dumps(db_data, ensure_ascii=False, indent=2)
+                        else:
+                            prod_res = await session.call_tool("query_product_knowledge", {})
+                            crm_context = (
+                                f"=== DANH SÁCH TẤT CẢ KHÁCH HÀNG TRONG HỆ THỐNG ===\n{json.dumps(customers, ensure_ascii=False, indent=2)}\n\n"
+                                f"=== DANH MỤC SẢN PHẨM / DỊCH VỤ ===\n{prod_res.content[0].text}"
+                            )
                         trace_logs.append("Compiled base context successfully.")
                     except Exception as ex:
                         trace_logs.append(f"Error compiling base context: {ex}")
@@ -236,11 +252,18 @@ async def chat_endpoint(request: ChatRequest):
                     tool_called = "API_Direct_get_base_context"
                     trace_logs.append("GET default profile and products from API...")
                     try:
-                        prod_resp = await client.get("http://127.0.0.1:8001/api/products")
-                        crm_context = (
-                            f"=== DANH SÁCH TẤT CẢ KHÁCH HÀNG TRONG HỆ THỐNG ===\n{json.dumps(customers, ensure_ascii=False, indent=2)}\n\n"
-                            f"=== DANH MỤC SẢN PHẨM / DỊCH VỤ ===\n{prod_resp.text}"
-                        )
+                        db_resp = await client.get("http://127.0.0.1:8001/api/database")
+                        db_data = db_resp.json()
+                        if isinstance(db_data, dict) and not ("customers" in db_data or "products" in db_data):
+                            crm_context = json.dumps(db_data, ensure_ascii=False, indent=2)
+                        elif isinstance(db_data, list):
+                            crm_context = json.dumps(db_data, ensure_ascii=False, indent=2)
+                        else:
+                            prod_resp = await client.get("http://127.0.0.1:8001/api/products")
+                            crm_context = (
+                                f"=== DANH SÁCH TẤT CẢ KHÁCH HÀNG TRONG HỆ THỐNG ===\n{json.dumps(customers, ensure_ascii=False, indent=2)}\n\n"
+                                f"=== DANH MỤC SẢN PHẨM / DỊCH VỤ ===\n{prod_resp.text}"
+                            )
                     except Exception as api_ex:
                         trace_logs.append(f"API Fallback also failed: {api_ex}")
             except Exception as api_err:
