@@ -270,20 +270,31 @@ def get_database_route():
 
 @app.post("/api/upload-database")
 async def upload_database(append: bool = False, file: UploadFile = File(...)):
+    import traceback
     try:
         contents = await file.read()
         filename = file.filename.lower()
-        
+
+        # Giới hạn kích thước file upload: tối đa 50MB
+        MAX_UPLOAD_BYTES = 50 * 1024 * 1024
+        if len(contents) > MAX_UPLOAD_BYTES:
+            raise HTTPException(status_code=400, detail="File quá lớn! Chỉ hỗ trợ tối đa 50MB.")
+
         existing_data = None
         if append and os.path.exists(UNIFIED_DB_PATH):
             try:
-                with open(UNIFIED_DB_PATH, "r", encoding="utf-8") as f:
-                    existing_data = json.load(f)
+                file_size = os.path.getsize(UNIFIED_DB_PATH)
+                if file_size < 100 * 1024 * 1024:  # Chỉ load nếu < 100MB
+                    with open(UNIFIED_DB_PATH, "r", encoding="utf-8") as f:
+                        existing_data = json.load(f)
             except Exception:
-                pass
+                existing_data = None
 
         if filename.endswith(".csv"):
-            decoded = contents.decode("utf-8-sig")
+            try:
+                decoded = contents.decode("utf-8-sig")
+            except UnicodeDecodeError:
+                decoded = contents.decode("latin-1")
             csv_file = io.StringIO(decoded)
             reader = csv.DictReader(csv_file)
             parsed = list(reader)
@@ -311,7 +322,10 @@ async def upload_database(append: bool = False, file: UploadFile = File(...)):
             return {"status": "success", "message": f"Đã nạp file CSV '{file.filename}' thành công! (Tổng cộng {count} bản ghi trong hệ thống)"}
             
         elif filename.endswith(".json"):
-            parsed = json.loads(contents.decode("utf-8"))
+            try:
+                parsed = json.loads(contents.decode("utf-8"))
+            except json.JSONDecodeError as je:
+                raise HTTPException(status_code=400, detail=f"File JSON không hợp lệ: {str(je)}")
             
             if append and existing_data is not None:
                 if isinstance(existing_data, list) and isinstance(parsed, list):
@@ -331,6 +345,9 @@ async def upload_database(append: bool = False, file: UploadFile = File(...)):
                     else:
                         existing_data["customers"] = parsed
                     parsed = existing_data
+                elif isinstance(existing_data, list) and isinstance(parsed, dict):
+                    # Nếu data cũ là list, wrap lại thành dict
+                    parsed["_legacy"] = existing_data
             
             with open(UNIFIED_DB_PATH, "w", encoding="utf-8") as f:
                 json.dump(parsed, f, ensure_ascii=False, indent=2)
@@ -347,7 +364,10 @@ async def upload_database(append: bool = False, file: UploadFile = File(...)):
             
         else:
             raise HTTPException(status_code=400, detail="Chỉ hỗ trợ tải lên file định dạng .json hoặc .csv")
+    except HTTPException:
+        raise  # Không bắt nhầm HTTPException – để FastAPI xử lý đúng status code
     except Exception as e:
+        traceback.print_exc()  # In traceback ra server log để debug
         raise HTTPException(status_code=400, detail=f"Lỗi nạp file dữ liệu: {str(e)}")
 
 @app.delete("/api/database")
