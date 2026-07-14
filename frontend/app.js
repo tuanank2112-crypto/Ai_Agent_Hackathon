@@ -396,7 +396,7 @@ uploadDatabaseBtn.addEventListener("click", async () => {
     formData.append("file", file);
     
     try {
-        const response = await fetch(`${AGENT_API_URL}/upload-database?append=${isAppend}`, {
+        const response = await fetch(`${CRM_API_URL}/upload-database?append=${isAppend}`, {
             method: "POST",
             body: formData
         });
@@ -432,7 +432,7 @@ if (clearDatabaseBtn) {
         showModalStatus("Đang dọn dẹp cơ sở dữ liệu...", "info");
         
         try {
-            const response = await fetch(`${AGENT_API_URL}/upload-database`, {
+            const response = await fetch(`${CRM_API_URL}/database`, {
                 method: "DELETE"
             });
             const result = await response.json();
