@@ -2,13 +2,14 @@
 import asyncio
 import httpx
 import json
+import os
 import mcp.types as types
 from mcp.server import Server
 from mcp.server.models import InitializationOptions
 from mcp.server.stdio import stdio_server
 from mcp.server.lowlevel.server import NotificationOptions
 
-CRM_API_BASE = "http://127.0.0.1:8001/api"
+CRM_API_BASE = os.getenv("CRM_API_BASE", "http://127.0.0.1:8001/api")
 
 server = Server("banka-crm-mcp")
 
